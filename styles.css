@@ -2621,21 +2621,45 @@ pre::-webkit-scrollbar-thumb:hover {
 
 .hero-3d-canvas {
   position: absolute;
-  top: 0;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(100vw, 1280px);
-  height: 560px;
+  width: min(100vw, 1440px);
+  height: 620px;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.9;
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 35%, transparent 100%);
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 50% 42%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 80% at 50% 42%, #000 50%, transparent 100%);
 }
 
 .arch-card,
 .price-card,
-.metric-card {
+.metric-card,
+.project-card {
+  position: relative;
+  overflow: hidden;
   will-change: transform;
   transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.arch-card::after,
+.price-card::after,
+.metric-card::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 65%);
+  transition: opacity 0.2s ease;
+}
+
+.arch-card:hover::after,
+.price-card:hover::after,
+.metric-card:hover::after,
+.project-card:hover::after {
+  opacity: 1;
 }
