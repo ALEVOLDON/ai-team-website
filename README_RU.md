@@ -1,128 +1,93 @@
 <div align="center">
 
-# ⚡ AI-Team Studio
-### Автономная мультиагентная студия десктопной разработки ПО
+<img src="assets/og-preview.png" alt="AI-Team Studio v0.14.0 — Precision IDE Desktop Interface" width="100%" />
 
-[![Версия](https://img.shields.io/badge/version-v0.13.0-blue.svg)](https://alevoldon.github.io/ai-team-website/)
-[![Статус](https://img.shields.io/badge/status-active%20development-brightgreen.svg)]()
-[![Pytest](https://img.shields.io/badge/pytest-197%20passed-emerald.svg)]()
-[![Релизы](https://img.shields.io/badge/releases-14%20versions-cyan.svg)](https://alevoldon.github.io/ai-team-website/#changelog)
-[![Стек](https://img.shields.io/badge/stacks-Python%20%7C%20Node.js%20%7C%20Web-blue.svg)]()
-[![Инференс](https://img.shields.io/badge/inference-Local%20GPU%20%7C%20Cloud%20LPUs-orange.svg)]()
-[![Голос](https://img.shields.io/badge/voice-Gemini%203.8%20Flash%20TTS-purple.svg)]()
-[![Лицензия](https://img.shields.io/badge/license-Commercial%20Pro-yellow.svg)]()
+# AI-Team Studio
 
----
+**Автономная мультиагентная десктопная студия разработки ПО**
 
-**Языки / Languages:**  
-**[Русский](README_RU.md)** • **[English](README.md)**
+[![Version](https://img.shields.io/badge/version-v0.14.0-18181b?style=flat-square&labelColor=09090b)](https://alevoldon.github.io/ai-team-website/)
+[![Tests](https://img.shields.io/badge/pytest-235%20passed-10b981?style=flat-square&labelColor=09090b)](https://alevoldon.github.io/ai-team-website/#changelog)
+[![Releases](https://img.shields.io/badge/releases-15-18181b?style=flat-square&labelColor=09090b)](https://alevoldon.github.io/ai-team-website/#changelog)
+[![Stacks](https://img.shields.io/badge/stacks-Python%20%7C%20Node.js%20%7C%20Web-18181b?style=flat-square&labelColor=09090b)](#витрина-автономных-проектов)
+[![License](https://img.shields.io/badge/license-Commercial-18181b?style=flat-square&labelColor=09090b)](#лицензирование)
 
-🌐 **Интерактивная презентация и голосовой девлог:** [alevoldon.github.io/ai-team-website](https://alevoldon.github.io/ai-team-website/)
-
----
+[English](README.md) &nbsp;·&nbsp; [Русский](README_RU.md) &nbsp;·&nbsp; [Сайт и видео-презентация](https://alevoldon.github.io/ai-team-website/)
 
 </div>
 
-## 🌟 Что такое AI-Team Studio?
+---
 
-**AI-Team Studio** — это коммерческая автономная десктопная среда разработки программного обеспечения, в которой вы выступаете в роли **Team Lead / Product Manager**. Вместо ручного набора кода вы формулируете одну высокоуровневую задачу. Автономная команда из 5 специализированных агентов выполняет полный инженерный цикл: от проектирования графа задач (DAG) до тестирования в песочнице и создания точечных коммитов в Git:
+## Обзор
+
+**AI-Team Studio** — нативная десктопная среда автономной разработки (`WebView2`), построенная вокруг принципа человеко-центричной оркестрации. Вы ставите одну высокоуровневую цель в роли Team Lead; команда из пяти специализированных агентов проектирует DAG-архитектуру, пишет код, проверяет его в изолированной песочнице и фиксирует изменения в Git.
 
 ```mermaid
-graph TD
-    User([🎯 Цель / Промпт тимлида]) --> Planner[📐 Lead Architect / Planner]
-    Planner -->|Декомпозиция в граф DAG| Orchestrator{⚡ Оркестратор}
-    
-    subgraph Автономный инженерный цикл
-        Orchestrator --> Designer[🎨 UI/UX Designer]
-        Orchestrator --> Coder[💻 Senior Coder]
-        Designer -->|Дизайн-токены и чистый SVG| Coder
-        Coder -->|Действия с файлами в UTF-8 песочнице| Tester[🧪 QA Tester]
-        Tester -->|Pytest и запуск приложения| Reviewer[🔍 Tech Lead Reviewer]
-        
-        Reviewer -->|Вердикт: APPROVE ≥ 8.0| GitManager[📦 Изолированный Git-коммит]
-        Reviewer -->|Вердикт: REWORK 6.0-7.9| Coder
-        Reviewer -->|Вердикт: REPLAN < 6.0| Planner
-    end
-    
-    GitManager -->|Следующая задача DAG| Orchestrator
+graph LR
+    Goal([Цель Team Lead]) --> Planner[Planner / DAG]
+    Planner --> Orchestrator[Оркестратор]
+    Orchestrator --> Designer[Designer]
+    Orchestrator --> Coder[Coder]
+    Designer --> Coder
+    Coder --> Tester[QA Tester / Песочница]
+    Tester --> Reviewer[5D Tech Lead Reviewer]
+    Reviewer -->|APPROVE >= 8.0| Git[Scoped Git Commit]
+    Reviewer -->|REWORK 6.0 - 7.9| Coder
+    Reviewer -->|REPLAN < 6.0| Planner
 ```
 
 ---
 
-## ✨ Главные возможности и модули студии
+## Архитектура и возможности
 
-### 1. 🤖 Команда из 5 агентов-специалистов
-* **📐 Lead Architect (Planner):** Сканирует рабочее пространство и декомпозирует проект в ориентированный ациклический граф задач (DAG) с контролем зависимостей.
-* **🎨 UI/UX Designer:** Создаёт гармоничную цветовую схему, CSS-токены, типографику и чистые векторные SVG-иконки без «нейросетевого мусора» (Anti-Slop Protocol).
-* **💻 Senior Coder:** Пишет чистый, работающий код без заглушек (`# TODO`) через защищённый протокол атомарного редактирования файлов.
-* **🧪 QA Tester:** Запускает тесты в изолированной нативной UTF-8 песочнице (`pytest`, `node --test`, проверка запуска entrypoint).
-* **🔍 Tech Lead Reviewer:** Оценивает код по **5-мерной матрице качества** (Architecture, Tests, Requirements, Quality, Security) и формирует аккуратный Git-коммит.
-
-### 2. 🎙️ Двусторонняя голосовая связь (Voice 2.0 & Push-to-Talk)
-* Выразительный речевой синтез русской и английской речи на базе **Gemini 3.8 Flash TTS**.
-* Интерактивное голосовое управление: говорите с ведущим архитектором через микрофон и слушайте его ответы в реальном времени.
-* Автоматический каскадный пул обхода лимитов исключает ошибки квот 429.
-
-### 3. 💰 Модель BYOK (Bring Your Own Key) & Разработка за копейки
-* **100% приватность:** запуск на локальной видеокарте (через LM Studio или Ollama) без передачи кода во внешнюю сеть.
-* **Экономное облако:** поддержка DeepSeek V3, Google Gemini (Free Tier), NVIDIA Nemotron и OpenRouter. Создание готового приложения обходится от **$0.00** до **$0.01**.
-
-### 4. 🖥️ Десктопное приложение в тёмных тонах (WebView2)
-* Живой стриминг рассуждений агентов, визуальный граф задач, пиксельные 8-битные персонажи и мониторинг скорости генерации (tok/s).
-
-### 5. 🛡️ Dual-Repo архитектура защиты кода (Zero Code Leakage)
-* Исходный код ядра студии полностью изолирован в закрытом локальном репозитории.
-* Публичный веб-репозиторий содержит исключительно презентационную витрину, звуковые дорожки обзоров и историю версий, исключая утечку приватного кода.
-
-### 6. 🔄 Автоматическая синхронизация витрины (`sync_website.py`)
-* Синхронизирует релизы из `CHANGELOG.md`, подсчитывает тесты (197+ тестов) и генерирует данные для сайта в один клик.
+| Подсистема | Описание |
+| :--- | :--- |
+| **Команда из 5 агентов** | **Planner** (декомпозиция DAG), **Designer** (дизайн-токены и чистый SVG), **Coder** (атомарный протокол правок), **Tester** (`pytest`, `node --test`, smoke-проверка запуска), **Reviewer** (5-мерная матрица качества). |
+| **Governance Engine** | Проектная и глобальная **память (Memory)**, иерархические **правила (Rules)** (`AGENTS.md`, `.ai/rules/`), ролевые **скиллы (Skills)** и безопасные **хуки (Hooks)** с авто-фидбеком блокирующих проверок обратно Кодеру. |
+| **Безопасная песочница** | Строгий `shell=False`, allowlist исполняемых файлов, лимиты памяти через Windows Job Object (512 МБ), защита от Path Traversal, fail-closed AST-сканер `CodeGuard` и скраббинг секретов в логах и окружении. |
+| **Голос и чат техлида** | Двусторонний голосовой диалог (Push-to-Talk) и озвучка событий через Gemini TTS (RU/EN), карточки быстрого запуска проектов (Kickoff Studio). |
+| **BYOK и локальная GPU** | Работает на 100% офлайн на потребительских GPU (LM Studio / Ollama) за **$0.00** или гибридно с облачными провайдерами (Google Gemini, DeepSeek, OpenRouter, NVIDIA NIM, Groq). |
 
 ---
 
-## 🌐 Возможности веб-витрины студии
+## Публичный сайт-витрина
 
-Официальный сайт проекта ([alevoldon.github.io/ai-team-website](https://alevoldon.github.io/ai-team-website/)) включает:
-* **🕹️ Интерактивный симулятор:** наглядная демонстрация передачи задач между агентами с просмотром диффов кода.
-* **🎙️ Голосовой девлог-подкаст:** 14 выпусков аудио-обзоров с визуализацией звуковой волны и регулировкой скорости (0.75x–2.0x).
-* **📜 Полная история версий:** 14 релизов (`v0.1.0` – `v0.13.0`) с фильтрацией по тегам (`ALL`, `DESKTOP`, `VOICE`, `CORE`, `TESTING`, `SHOWCASE`).
-* **🌐 100% двуязычность:** мгновенное переключение между RU и EN для всех карточек, списков и модальных окон.
-* **📱 Адаптивный кибер-дизайн:** сетка masonry, мобильное меню-шторка и солидный 4-колоночный футер с индикацией статуса системы.
+На сайте **[alevoldon.github.io/ai-team-website](https://alevoldon.github.io/ai-team-website/)** доступны:
 
----
-
-## 🎮 Витрина проектов, созданных студией на 100% автономно
-
-Все проекты протестированы и верифицированы без ручного вмешательства человека:
-
-| # | Проект | Стек | Описание и модули | Верификация | Токены и затраты |
-|---|---|---|---|---|---|
-| 1 | **Password & Hash Guard** | 🐍 Python | Валидатор паролей, хеширование bcrypt и argon2 | 100% pytest | 18k tok • ~$0.005 |
-| 2 | **Tic-Tac-Toe Minimax AI** | 🐍 Python | Консольная игра с непобедимым ботом Minimax | 100% pytest | 21k tok • ~$0.006 |
-| 3 | **Battle City (NES Dendy 8-bit)** | 🐍 Python | Ретро-аркада: танк игрока, AI врагов, разрушаемые блоки | 100% pytest + Smoke | 40k tok • ~$0.010 |
-| 4 | **FinCalc CLI Suite** | 🐍 Python | Финансовый калькулятор: сложные проценты, графики кредитов | 100% pytest | 86k tok • ~$0.015 |
-| 5 | **Number Guessing Arena** | 🐍 Python | Интерактивная игра с подсказками и рекордами | 100% pytest | 19k tok • ~$0.004 |
-| 6 | **Rogue-lite Dungeon Crawler** | 🐍 Python | Пошаговая процедурная RPG с прокачкой героя | 100% pytest | 144k tok • ~$0.024 |
-| 7 | **Habit & Task Tracker** | 🟨 Node.js | Мульти-стек трекер привычек с JSON-хранилищем | 22/22 node:test | 43k tok • **$0.008** |
+- **1080p видео-презентация** — английская озвучка Gemini TTS и синхронные субтитры под видео (RU/EN).
+- **Двуязычный аудио-девлаг** — 15 релизов (`v0.1.0` – `v0.14.0`) с аудио-обзорами.
+- **История версий и витрина** — фильтрация по тегам и стеку, точная статистика токенов и стоимости.
+- **Изоляция репозиториев (Dual-Repo)** — коммерческий исходный код самой студии хранится строго локально; этот публичный репозиторий содержит только витрину, историю релизов и медиа-материалы.
 
 ---
 
-## 💎 Доступ и приобретение лицензии
+## Витрина автономных проектов
 
-| Тариф | Стоимость | Описание и возможности |
-|---|---|---|
-| **Public Showcase** | **$0** (Открытый доступ) | Чтение дневника разработки, прослушивание голосовых обзоров версий, изучение каталога проектов. |
-| **AI-Team Pro Studio** | **$19 разово** *(Early Bird, вместо $29)* | Нативное Windows GUI приложение (WebView2), все 5 агентов, Push-to-Talk голосовой чат, 100% локальная работа на GPU, вечные обновления. |
-| **Team / Agency Edition** | **$49 пожизненно** | Всё из тарифа Pro Studio, кастомные роли агентов и системные промпты, мульти-стек архитектура и персональная поддержка от автора. |
+Проекты, спроектированные, написанные и проверенные студией автономно без ручного написания кода:
+
+| # | Проект | Стек | Описание | Верификация | Токены и стоимость |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Password & Hash Guard** | Python | Валидатор стойкости паролей, `bcrypt` и `argon2` | 100% `pytest` | 18k tok · ~$0.005 |
+| 2 | **Tic-Tac-Toe Minimax AI** | Python | Консольная игра с оптимальным Minimax-ботом | 100% `pytest` | 21k tok · ~$0.006 |
+| 3 | **Battle City (8-bit Arcade)** | Python | Аркада: танк игрока, ИИ врагов, разрушаемые блоки | 100% `pytest` + Smoke | 40k tok · ~$0.010 |
+| 4 | **FinCalc CLI Suite** | Python | Финансовый калькулятор: сложный процент и графики выплат | 100% `pytest` | 86k tok · ~$0.015 |
+| 5 | **Number Guessing Arena** | Python | Интерактивная CLI-игра с подсказками и таблицей лидеров | 100% `pytest` | 19k tok · ~$0.004 |
+| 6 | **Rogue-lite Dungeon Crawler** | Python | Процедурная пошаговая RPG с системой прокачки | 100% `pytest` | 144k tok · ~$0.024 |
+| 7 | **Habit & Task Tracker** | Node.js | CLI-трекер привычек без зависимостей с атомарным JSON | 22/22 `node:test` | 43k tok · **$0.008** |
 
 ---
 
-## 👤 Автор и правообладатель
+## Лицензирование
 
-**Создатель, архитектор и разработчик:** **Vladimir Rybalsky**  
-👉 **Интерактивная презентация и голосовые обзоры:** [alevoldon.github.io/ai-team-website](https://alevoldon.github.io/ai-team-website/)
+| Тариф | Цена | Что входит |
+| :--- | :--- | :--- |
+| **Public Showcase** | **$0** | Доступ к сайту, видео-презентации, аудио-обзорам релизов и витрине проектов. |
+| **AI-Team Pro Studio** | **$19 единоразово** *(Early Bird)* | Нативная Windows Desktop IDE (`WebView2`), все 5 агентов, Governance Engine, голосовой чат Push-to-Talk, локальный GPU-режим, пожизненные обновления. |
+| **Team / Agency** | **$49 навсегда** | Всё из Pro Studio, кастомные роли и промпты агентов, приоритетная поддержка основателя. |
 
 ---
 
-## 📄 Лицензия
+## Автор
 
-Веб-приложение витрины и презентационный слой распространяются под лицензией **MIT License**. Подробнее см. в файле [`LICENSE`](LICENSE).
+Разработка и архитектура: **Vladimir Rybalsky**.  
+Сайт проекта: [alevoldon.github.io/ai-team-website](https://alevoldon.github.io/ai-team-website/)
