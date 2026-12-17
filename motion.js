@@ -76,7 +76,7 @@
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
       width = Math.max(320, Math.floor(rect.width));
-      height = 620;
+      height = width < 640 ? 440 : 620;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -111,11 +111,14 @@
 
       const fov = 4.5;
       const scale = fov / (fov + z2 + 2.5);
-      const radiusX = width * 0.26;
-      const radiusY = height * 0.44;
+      // Isotropic 3D radius prevents horizontal squishing on narrow mobile viewports
+      const isMobile = width < 640;
+      const baseRadius = isMobile ? Math.min(width * 0.42, height * 0.4) : Math.min(width * 0.27, height * 0.46);
+      const radiusX = isMobile ? baseRadius * 0.92 : baseRadius * 1.18;
+      const radiusY = baseRadius;
       return {
         sx: width * 0.5 + x1 * radiusX * scale,
-        sy: height * 0.42 + y2 * radiusY * scale,
+        sy: height * 0.44 + y2 * radiusY * scale,
         z: z2,
         scale,
         core: p.core,

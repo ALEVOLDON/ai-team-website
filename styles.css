@@ -2633,6 +2633,13 @@ pre::-webkit-scrollbar-thumb:hover {
   mask-image: radial-gradient(ellipse 84% 80% at 50% 42%, #000 50%, transparent 100%);
 }
 
+@media (max-width: 640px) {
+  .hero-3d-canvas {
+    height: 440px;
+    opacity: 0.72;
+  }
+}
+
 .arch-card,
 .price-card,
 .metric-card,
