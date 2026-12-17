@@ -562,12 +562,10 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
   };
 
   window.playLatestReleaseVoice = function () {
+    const firstPlayBtn = document.querySelector("#devlog-container .play-btn");
+    if (firstPlayBtn) firstPlayBtn.click();
     const devlogSection = document.getElementById("devlog");
     if (devlogSection) devlogSection.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => {
-      const firstPlayBtn = document.querySelector("#devlog-container .play-btn");
-      if (firstPlayBtn) firstPlayBtn.click();
-    }, 350);
   };
 
   /* ========================================================================
@@ -624,9 +622,10 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
           )
           .join("");
 
-        const relAudio = currentLang === "en" && (rel.audio_file_en || rel.audio_url_en)
-          ? (rel.audio_file_en || rel.audio_url_en)
-          : (rel.audio_file || rel.audio_url);
+        const matchingDevlog = (DATA.devlog || []).find((d) => d.version === rel.version);
+        const relAudioRu = rel.audio_file || rel.audio_url || (matchingDevlog && matchingDevlog.audio_url) || "";
+        const relAudioEn = rel.audio_file_en || rel.audio_url_en || (matchingDevlog && matchingDevlog.audio_url_en) || "";
+        const relAudio = currentLang === "en" && relAudioEn ? relAudioEn : relAudioRu;
 
         return `
         <div class="release-card ${rel.is_latest ? "latest" : ""} ${isCollapsed ? "collapsed" : ""}" id="rel-card-${idx}">
