@@ -206,30 +206,6 @@
           </span>
         </div>
       </div>
-      <!-- Компактная галерея реальных экранов студии (для быстрого просмотра без звука) -->
-      <div class="studio-thumbs-strip" aria-label="Studio Screenshots Gallery">
-        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_workspace.png?v=20261217_video', 'Workspace & DAG Pipeline')">
-          <img src="assets/studio_workspace.png?v=20261217_video" alt="AI-Team Studio Workspace" loading="lazy" />
-          <div class="studio-thumb-meta">
-            <span class="studio-thumb-num">01</span>
-            <span data-i18n="thumb_workspace">Workspace & DAG</span>
-          </div>
-        </button>
-        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_chat.png?v=20261217_video', 'Tech Lead Architect Chat')">
-          <img src="assets/studio_chat.png?v=20261217_video" alt="AI-Team Studio Tech Lead Chat" loading="lazy" />
-          <div class="studio-thumb-meta">
-            <span class="studio-thumb-num">02</span>
-            <span data-i18n="thumb_chat">Чат техлида</span>
-          </div>
-        </button>
-        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_context.png?v=20261217_video', 'Governance Context Inspector')">
-          <img src="assets/studio_context.png?v=20261217_video" alt="AI-Team Studio Governance Inspector" loading="lazy" />
-          <div class="studio-thumb-meta">
-            <span class="studio-thumb-num">03</span>
-            <span data-i18n="thumb_context">Governance Inspector</span>
-          </div>
-        </button>
-      </div>
     </section>
 
     <!-- Архитектура и безопасность (4 ключевых отличия) -->
@@ -481,17 +457,6 @@
       <p class="purchase-note" data-i18n="purchase_note">
         Автор: Vladimir Rybalsky • Исходный код коммерческой студии передаётся напрямую после подтверждения лицензии.
       </p>
-    </div>
-  </div>
-
-  <!-- Лайтбокс для полноразмерного просмотра реальных экранов студии -->
-  <div class="modal-backdrop" id="lightbox-modal" onclick="if(event.target===this) closeStudioLightbox()">
-    <div class="lightbox-box">
-      <div class="lightbox-head">
-        <span id="lightbox-title" class="lightbox-title">AI-Team Studio v0.14.0</span>
-        <button class="btn btn-secondary btn-sm" onclick="closeStudioLightbox()" aria-label="Close">✕</button>
-      </div>
-      <img id="lightbox-img" src="" alt="AI-Team Studio Screenshot" class="lightbox-img" />
     </div>
   </div>
 
