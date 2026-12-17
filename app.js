@@ -26,6 +26,22 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
       nav_pricing: "Тарифы",
       nav_add_review: "Записать обзор",
       nav_get_pro: "Studio Pro",
+      thumb_workspace: "Workspace & DAG",
+      thumb_chat: "Чат техлида",
+      thumb_context: "Governance Inspector",
+      arch_title: "Архитектура и безопасность",
+      arch_desc: "Почему AI-Team Studio — это инженерная среда, а не обёртка над чат-ботом.",
+      arch_c1_title: "Модульный оркестратор",
+      arch_c1_desc: "5 агентов работают по ацикличному графу задач с 5D-ревью, авто-доработкой (REWORK/REPLAN) и изолированными Git-коммитами.",
+      arch_c2_title: "Governance Engine",
+      arch_c2_desc: "Постоянная память проекта, иерархические правила (AGENTS.md), ролевые скиллы и блокирующие lifecycle-хуки с авто-фидбеком.",
+      arch_c3_title: "Защищённая песочница",
+      arch_c3_desc: "Строгий shell=False, allowlist команд, Windows Job Object (512 МБ), fail-closed AST CodeGuard, zero DOM-XSS и очистка секретов.",
+      arch_c4_title: "Local GPU & Hybrid",
+      arch_c4_desc: "100% офлайн-режим на локальной GPU за $0.00 (LM Studio / Ollama) или облачные пресеты Gemini / DeepSeek. 235/235 тестов green.",
+      purchase_github_cta: "Оформить запрос на GitHub",
+      purchase_copy_cta: "Скопировать шаблон заявки",
+      purchase_note: "Автор: Vladimir Rybalsky • Исходный код коммерческой студии передаётся напрямую после подтверждения лицензии.",
       hero_eyebrow: "Актуальный релиз v0.14.0 • Автономная разработка на GPU и в облаке",
       hero_title_1: "Ваша персональная команда",
       hero_title_2: "ИИ-инженеров",
@@ -143,6 +159,22 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
       nav_pricing: "Pricing",
       nav_add_review: "Add Review",
       nav_get_pro: "Studio Pro",
+      thumb_workspace: "Workspace & DAG",
+      thumb_chat: "Tech Lead Chat",
+      thumb_context: "Governance Inspector",
+      arch_title: "Architecture & Security",
+      arch_desc: "Why AI-Team Studio is a real engineering environment rather than a chat wrapper.",
+      arch_c1_title: "Modular DAG Orchestrator",
+      arch_c1_desc: "5 specialized agents execute a task DAG with 5D review scorecards, automatic REWORK/REPLAN loops, and scoped Git commits.",
+      arch_c2_title: "Governance Engine",
+      arch_c2_desc: "Persistent project memory, hierarchical Markdown rules (AGENTS.md), reusable role skills, and blocking lifecycle hooks with auto-feedback.",
+      arch_c3_title: "Hardened Sandbox",
+      arch_c3_desc: "Strict shell=False, executable allowlists, Windows Job Object (512 MB cap), fail-closed AST CodeGuard, zero DOM-XSS, and secret scrubbing.",
+      arch_c4_title: "Local GPU & Hybrid",
+      arch_c4_desc: "Run 100% offline on consumer GPUs for $0.00 (LM Studio / Ollama) or scale to Gemini / DeepSeek presets. 235/235 tests passing.",
+      purchase_github_cta: "Request License on GitHub",
+      purchase_copy_cta: "Copy License Inquiry Template",
+      purchase_note: "Author: Vladimir Rybalsky • Commercial Studio builds are delivered directly after license confirmation.",
       hero_eyebrow: "Latest Release v0.14.0 • Autonomous Engineering on GPU & Cloud",
       hero_title_1: "Your Personal Autonomous",
       hero_title_2: "AI Engineering Crew",
@@ -698,7 +730,7 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
         </div>
         <div>
           <div style="font-size:0.76rem; color:#94a3b8; margin-bottom:0.45rem;">
-            ${t("showcase_verif_label")} <b style="color:#e2e8f0;">${escapeHtml(p.verification)}</b>
+            ${t("showcase_verif_label")} <b style="color:#e2e8f0;">${formatMarkdownInline(p.verification)}</b>
           </div>
           <div class="project-cmd">
             <span>$ ${escapeHtml(p.command)}</span>
@@ -1016,6 +1048,91 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
     video.addEventListener("loadedmetadata", bindTracks, { once: true });
     video.addEventListener("timeupdate", renderActiveSubtitleCue);
     bindTracks();
+  });
+
+
+  /* ========================================================================
+     Purchase Modal & Real Screenshot Lightbox
+     ======================================================================== */
+  let _selectedPlanKey = "pro";
+  const PURCHASE_PLANS = {
+    pro: {
+      badge: "EARLY BIRD",
+      title: "AI-Team Pro Studio",
+      price: "$19",
+      unit_ru: "единоразово (вместо $29) • пожизненные обновления",
+      unit_en: "one-time (regular $29) • lifetime updates",
+      desc_ru: "Нативная Windows-студия (WebView2), все 5 агентов, Governance Engine, голосовой диалог Push-to-Talk и 100% локальная работа на вашей GPU.",
+      desc_en: "Native Windows Desktop IDE (WebView2), all 5 AI agents, Governance Engine, Push-to-Talk voice dialogue, and 100% offline local GPU inference."
+    },
+    agency: {
+      badge: "TEAM / AGENCY",
+      title: "Team / Agency Edition",
+      price: "$49",
+      unit_ru: "пожизненно • расширенная лицензия",
+      unit_en: "lifetime • extended team license",
+      desc_ru: "Всё из Pro Studio плюс кастомные роли и промпты агентов, расширенные мульти-стек пресеты и приоритетная поддержка основателя.",
+      desc_en: "Everything in Pro Studio plus custom agent roles and prompts, extended multi-stack presets, and priority founder support."
+    }
+  };
+
+  window.openPurchaseModal = function (planKey) {
+    _selectedPlanKey = PURCHASE_PLANS[planKey] ? planKey : "pro";
+    const plan = PURCHASE_PLANS[_selectedPlanKey];
+    const isEn = typeof currentLang !== "undefined" && currentLang === "en";
+    const modal = document.getElementById("purchase-modal");
+    if (!modal) return;
+    document.getElementById("purchase-plan-badge").textContent = plan.badge;
+    document.getElementById("purchase-plan-title").textContent = plan.title;
+    document.getElementById("purchase-plan-price").textContent = plan.price;
+    document.getElementById("purchase-plan-unit").textContent = isEn ? plan.unit_en : plan.unit_ru;
+    document.getElementById("purchase-plan-desc").textContent = isEn ? plan.desc_en : plan.desc_ru;
+    const ghLink = document.getElementById("purchase-github-link");
+    if (ghLink) {
+      ghLink.href = `https://github.com/ALEVOLDON/ai-team-website/issues/new?title=${encodeURIComponent("License Request: " + plan.title + " (" + plan.price + ")")}`;
+    }
+    modal.classList.add("open");
+  };
+
+  window.closePurchaseModal = function () {
+    const modal = document.getElementById("purchase-modal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  window.copyPurchaseInquiry = function (btnEl) {
+    const plan = PURCHASE_PLANS[_selectedPlanKey] || PURCHASE_PLANS.pro;
+    const text = `AI-Team Studio v0.14.0 — License Request (${plan.title}, ${plan.price})`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (btnEl) {
+      const span = btnEl.querySelector("span") || btnEl;
+      const orig = span.textContent;
+      span.textContent = (typeof currentLang !== "undefined" && currentLang === "en") ? "Copied!" : "Скопировано!";
+      setTimeout(() => { span.textContent = orig; }, 1600);
+    }
+  };
+
+  window.openStudioLightbox = function (src, title) {
+    const modal = document.getElementById("lightbox-modal");
+    const img = document.getElementById("lightbox-img");
+    const ttl = document.getElementById("lightbox-title");
+    if (!modal || !img) return;
+    img.src = src;
+    if (ttl) ttl.textContent = "AI-Team Studio v0.14.0 — " + (title || "");
+    modal.classList.add("open");
+  };
+
+  window.closeStudioLightbox = function () {
+    const modal = document.getElementById("lightbox-modal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      window.closePurchaseModal();
+      window.closeStudioLightbox();
+    }
   });
 
 })();

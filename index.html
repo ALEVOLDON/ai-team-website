@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217_video2" />
+  <link rel="stylesheet" href="styles.css?v=20261217_polish" />
 </head>
 <body>
 
@@ -206,6 +206,62 @@
           </span>
         </div>
       </div>
+      <!-- Компактная галерея реальных экранов студии (для быстрого просмотра без звука) -->
+      <div class="studio-thumbs-strip" aria-label="Studio Screenshots Gallery">
+        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_workspace.png?v=20261217_video', 'Workspace & DAG Pipeline')">
+          <img src="assets/studio_workspace.png?v=20261217_video" alt="AI-Team Studio Workspace" loading="lazy" />
+          <div class="studio-thumb-meta">
+            <span class="studio-thumb-num">01</span>
+            <span data-i18n="thumb_workspace">Workspace & DAG</span>
+          </div>
+        </button>
+        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_chat.png?v=20261217_video', 'Tech Lead Architect Chat')">
+          <img src="assets/studio_chat.png?v=20261217_video" alt="AI-Team Studio Tech Lead Chat" loading="lazy" />
+          <div class="studio-thumb-meta">
+            <span class="studio-thumb-num">02</span>
+            <span data-i18n="thumb_chat">Чат техлида</span>
+          </div>
+        </button>
+        <button type="button" class="studio-thumb-card" onclick="openStudioLightbox('assets/studio_context.png?v=20261217_video', 'Governance Context Inspector')">
+          <img src="assets/studio_context.png?v=20261217_video" alt="AI-Team Studio Governance Inspector" loading="lazy" />
+          <div class="studio-thumb-meta">
+            <span class="studio-thumb-num">03</span>
+            <span data-i18n="thumb_context">Governance Inspector</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Архитектура и безопасность (4 ключевых отличия) -->
+    <section class="section" id="architecture">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 data-i18n="arch_title">Архитектура и безопасность</h2>
+          <p data-i18n="arch_desc">Почему AI-Team Studio — это инженерная среда, а не обёртка над чат-ботом.</p>
+        </div>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card">
+          <div class="arch-index">01 / DAG</div>
+          <h3 data-i18n="arch_c1_title">Модульный оркестратор</h3>
+          <p data-i18n="arch_c1_desc">5 агентов работают по ацикличному графу задач с 5D-ревью, авто-доработкой (REWORK/REPLAN) и изолированными Git-коммитами.</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-index">02 / GOVERNANCE</div>
+          <h3 data-i18n="arch_c2_title">Governance Engine</h3>
+          <p data-i18n="arch_c2_desc">Постоянная память проекта, иерархические правила (AGENTS.md), ролевые скиллы и блокирующие lifecycle-хуки с авто-фидбеком.</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-index">03 / SANDBOX</div>
+          <h3 data-i18n="arch_c3_title">Защищённая песочница</h3>
+          <p data-i18n="arch_c3_desc">Строгий shell=False, allowlist команд, Windows Job Object (512 МБ), fail-closed AST CodeGuard, zero DOM-XSS и очистка секретов.</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-index">04 / RUNTIME</div>
+          <h3 data-i18n="arch_c4_title">Local GPU & Hybrid</h3>
+          <p data-i18n="arch_c4_desc">100% офлайн-режим на локальной GPU за $0.00 (LM Studio / Ollama) или облачные пресеты Gemini / DeepSeek. 235/235 тестов green.</p>
+        </article>
+      </div>
     </section>
 
     <!-- РАЗДЕЛ 1: Дневник разработки (Devlog) -->
@@ -322,7 +378,7 @@
             <li data-i18n="pricing_tier2_f5">Пресеты Gemini Conductor, NVIDIA Nemotron, DeepSeek</li>
             <li data-i18n="pricing_tier2_f6">Все обновления студии включены</li>
           </ul>
-          <button class="btn btn-primary" style="justify-content:center;" onclick="alert('Early Bird Access: Vladimir Rybalsky')" data-i18n="pricing_tier2_btn">
+          <button class="btn btn-primary" style="justify-content:center;" onclick="openPurchaseModal('pro')" data-i18n="pricing_tier2_btn">
             Получить Studio Pro ($19)
           </button>
         </div>
@@ -343,7 +399,7 @@
             <li data-i18n="pricing_tier3_f3">Настройка собственных системных промптов и ролей</li>
             <li data-i18n="pricing_tier3_f4">Приоритетная поддержка от создателя студии</li>
           </ul>
-          <button class="btn btn-secondary" style="justify-content:center;" onclick="alert('Team License: Vladimir Rybalsky')" data-i18n="pricing_tier3_btn">
+          <button class="btn btn-secondary" style="justify-content:center;" onclick="openPurchaseModal('agency')" data-i18n="pricing_tier3_btn">
             Связаться с автором
           </button>
         </div>
@@ -519,6 +575,6 @@
   </footer>
 
   <script src="data/site_data.js?v=20261217_clean"></script>
-  <script src="app.js?v=20261217_video2"></script>
+  <script src="app.js?v=20261217_polish"></script>
 </body>
 </html>

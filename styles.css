@@ -2431,3 +2431,178 @@ pre::-webkit-scrollbar-thumb:hover {
     font-size: 0.85rem;
   }
 }
+
+
+/* ==========================================================================
+   Real Studio Screenshot Gallery, Lightbox, Architecture Grid & Purchase Modal
+   ========================================================================== */
+.studio-thumbs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.studio-thumb-card {
+  appearance: none;
+  padding: 0;
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.studio-thumb-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+.studio-thumb-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.studio-thumb-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #d4d4d8;
+}
+
+.studio-thumb-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #71717a;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.arch-card {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.arch-card:hover {
+  background: #151519;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.arch-index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #10b981;
+}
+
+.arch-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fafafa;
+  letter-spacing: -0.02em;
+}
+
+.arch-card p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #a1a1aa;
+}
+
+.purchase-modal-box {
+  max-width: 460px !important;
+  background: #111114 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.purchase-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+}
+
+.purchase-price-val {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fafafa;
+}
+
+.purchase-price-sub {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+
+.purchase-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.purchase-note {
+  margin-top: 0.85rem;
+  font-size: 0.74rem;
+  color: #71717a;
+  line-height: 1.45;
+}
+
+.lightbox-box {
+  width: min(94vw, 1140px);
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-title {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #e4e4e7;
+}
+
+.lightbox-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #09090b;
+}
+
+@media (max-width: 1024px) {
+  .arch-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .studio-thumbs-strip { grid-template-columns: 1fr; }
+  .arch-grid { grid-template-columns: 1fr; }
+}
