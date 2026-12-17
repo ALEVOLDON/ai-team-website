@@ -2151,3 +2151,73 @@ body {
   overflow: visible !important;
   text-overflow: initial !important;
 }
+
+/* ==========================================================================
+   Precision IDE Styled Scrollbars (Chromium / WebKit + Firefox)
+   ========================================================================== */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e36 #09090b;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2b33 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272e;
+  border-radius: 999px;
+  border: 2px solid #09090b;
+  transition: background-color 0.15s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f4a;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #52525e;
+}
+
+::-webkit-scrollbar-corner {
+  background: #09090b;
+}
+
+/* Finer 6px scrollbars inside code blocks, terminal logs, and modals */
+.demo-logs::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+code::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.demo-logs::-webkit-scrollbar-track,
+.modal-card::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.demo-logs::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  border-radius: 999px;
+}
+
+.demo-logs::-webkit-scrollbar-thumb:hover,
+.modal-card::-webkit-scrollbar-thumb:hover,
+pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
