@@ -8,10 +8,9 @@
 (function () {
   "use strict";
 
-  const prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouchDevice =
-    "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  // Use pointer:fine check instead of maxTouchPoints (Windows laptops often report maxTouchPoints > 0 even with a mouse)
+  const hasFinePointer =
+    !window.matchMedia || window.matchMedia("(pointer: fine)").matches || window.innerWidth >= 768;
 
   /* ------------------------------------------------------------------------
      1. Expressive 3D Wireframe DAG Constellation + Live Data Pulses
@@ -93,12 +92,12 @@
     let smoothMouseX = 0;
     let smoothMouseY = 0;
 
-    if (!isTouchDevice && !prefersReduced) {
+    if (hasFinePointer) {
       window.addEventListener(
-        "mousemove",
+        "pointermove",
         (e) => {
-          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 1.15;
-          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.65;
+          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.85;
         },
         { passive: true }
       );
@@ -130,12 +129,10 @@
     function renderFrame() {
       ctx.clearRect(0, 0, width, height);
 
-      if (!prefersReduced) {
-        rotY += 0.0042;
-        phase += 0.035;
-      }
-      smoothMouseX += (targetMouseX - smoothMouseX) * 0.07;
-      smoothMouseY += (targetMouseY - smoothMouseY) * 0.07;
+      rotY += 0.0045;
+      phase += 0.038;
+      smoothMouseX += (targetMouseX - smoothMouseX) * 0.08;
+      smoothMouseY += (targetMouseY - smoothMouseY) * 0.08;
 
       const ay = rotY + smoothMouseX;
       const ax = rotX + smoothMouseY;
@@ -163,7 +160,7 @@
       }
 
       // Draw traveling data packets along 3D DAG edges
-      if (edges.length > 0 && !prefersReduced) {
+      if (edges.length > 0) {
         for (let pIdx = 0; pIdx < pulses.length; pIdx++) {
           const pulse = pulses[pIdx];
           pulse.t += pulse.speed;
@@ -207,15 +204,12 @@
         }
       }
 
-      if (!prefersReduced) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
+      rafId = window.requestAnimationFrame(renderFrame);
     }
 
     renderFrame();
 
     document.addEventListener("visibilitychange", () => {
-      if (prefersReduced) return;
       if (document.hidden && rafId) {
         cancelAnimationFrame(rafId);
         rafId = null;
@@ -229,10 +223,10 @@
      2. Interactive 3D Mouse Tilt + Monochrome Cursor Spotlight
      ------------------------------------------------------------------------ */
   function initInteractiveCards() {
-    if (prefersReduced || isTouchDevice) return;
+    if (!hasFinePointer) return;
     const selectors = ".arch-card, .price-card, .metric-card, .project-card";
     document.querySelectorAll(selectors).forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
+      card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
         const relX = e.clientX - rect.left;
         const relY = e.clientY - rect.top;
@@ -255,7 +249,7 @@
      3. GSAP 3 + ScrollTrigger Choreography & 3D Perspective Scroll-Scrub
      ------------------------------------------------------------------------ */
   function initGSAPAnimations() {
-    if (prefersReduced || typeof window.gsap === "undefined") return;
+    if (typeof window.gsap === "undefined") return;
     const gsap = window.gsap;
     if (window.ScrollTrigger) {
       gsap.registerPlugin(window.ScrollTrigger);
@@ -351,6 +345,10 @@
     revealGroup("#devlog", "#devlog .featured-release-box, #devlog .devlog-card", 0.09);
     revealGroup("#showcase", "#showcase .project-card", 0.07);
     revealGroup("#pricing", "#pricing .price-card", 0.11);
+
+    // Recalculate trigger offsets after dynamic DOM & media layout settles
+    setTimeout(() => window.ScrollTrigger && window.ScrollTrigger.refresh(), 300);
+    window.addEventListener("load", () => window.ScrollTrigger && window.ScrollTrigger.refresh());
   }
 
   window.addEventListener("DOMContentLoaded", () => {
