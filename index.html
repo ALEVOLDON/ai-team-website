@@ -453,6 +453,48 @@
     </div>
   </div>
 
+    <!-- Модальное окно запроса лицензии (вместо alert) -->
+  <div class="modal-backdrop" id="purchase-modal" onclick="if(event.target===this) closePurchaseModal()">
+    <div class="modal-box purchase-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div>
+          <span class="devlog-badge" id="purchase-plan-badge" style="display:inline-block; margin-bottom:0.35rem;">EARLY BIRD</span>
+          <h3 id="purchase-plan-title" style="margin:0;">AI-Team Pro Studio</h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="closePurchaseModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="purchase-price-row">
+        <span class="purchase-price-val" id="purchase-plan-price">$19</span>
+        <span class="purchase-price-sub" id="purchase-plan-unit">единоразово • пожизненные обновления</span>
+      </div>
+      <p id="purchase-plan-desc" style="color:var(--text-secondary); font-size:0.88rem; margin:0.75rem 0 1.1rem; line-height:1.55;">
+        Нативная Windows-студия (WebView2), все 5 агентов, Governance Engine, голосовой диалог Push-to-Talk и 100% локальная работа на вашей GPU.
+      </p>
+      <div class="purchase-actions">
+        <a id="purchase-github-link" href="https://github.com/ALEVOLDON/ai-team-website/issues/new?title=AI-Team+Studio+License+Request" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center; width:100%;">
+          <span data-i18n="purchase_github_cta">Оформить запрос на GitHub</span>
+        </a>
+        <button type="button" class="btn btn-secondary" style="justify-content:center; width:100%;" onclick="copyPurchaseInquiry(this)">
+          <span data-i18n="purchase_copy_cta">Скопировать шаблон заявки</span>
+        </button>
+      </div>
+      <p class="purchase-note" data-i18n="purchase_note">
+        Автор: Vladimir Rybalsky • Исходный код коммерческой студии передаётся напрямую после подтверждения лицензии.
+      </p>
+    </div>
+  </div>
+
+  <!-- Лайтбокс для полноразмерного просмотра реальных экранов студии -->
+  <div class="modal-backdrop" id="lightbox-modal" onclick="if(event.target===this) closeStudioLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <span id="lightbox-title" class="lightbox-title">AI-Team Studio v0.14.0</span>
+        <button class="btn btn-secondary btn-sm" onclick="closeStudioLightbox()" aria-label="Close">✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="AI-Team Studio Screenshot" class="lightbox-img" />
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container">
       <!-- Top Status Strip -->
