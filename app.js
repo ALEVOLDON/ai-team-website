@@ -935,4 +935,37 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
     }, 2200);
   };
 
+
+  /* ========================================================================
+     Video Presentation Subtitle & Playback Controls
+     ======================================================================== */
+  window.setVideoSubtitles = function (lang) {
+    const video = document.getElementById("studio-presentation-video");
+    document.querySelectorAll(".real-preview-tab[data-sub]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sub === lang);
+    });
+    if (!video || !video.textTracks) return;
+    for (let i = 0; i < video.textTracks.length; i++) {
+      const track = video.textTracks[i];
+      track.mode = (lang !== "off" && track.language === lang) ? "showing" : "hidden";
+    }
+  };
+
+  window.runDemoSimulation = function () {
+    const el = document.getElementById("studio-demo");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    const video = document.getElementById("studio-presentation-video");
+    if (video) {
+      window.setVideoSubtitles(typeof currentLang !== "undefined" && currentLang === "en" ? "en" : "ru");
+      video.play().catch(() => {});
+    }
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const video = document.getElementById("studio-presentation-video");
+    if (video) {
+      video.addEventListener("loadedmetadata", () => window.setVideoSubtitles("ru"), { once: true });
+    }
+  });
+
 })();

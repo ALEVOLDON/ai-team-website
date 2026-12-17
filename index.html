@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217_realui" />
+  <link rel="stylesheet" href="styles.css?v=20261217_video" />
 </head>
 <body>
 
@@ -125,7 +125,7 @@
       </div>
 
       <!-- Интерактивный симулятор окна AI-Team Studio -->
-      <!-- Реальный интерфейс AI-Team Studio v0.14.0 -->
+            <!-- Официальная видео-презентация AI-Team Studio v0.14.0 (EN Voice + RU/EN Subtitles) -->
       <div class="studio-showcase-window real-studio-preview" id="studio-demo">
         <div class="window-titlebar real-preview-bar">
           <div class="window-dots">
@@ -133,39 +133,44 @@
             <span class="win-dot yellow"></span>
             <span class="win-dot green"></span>
             <span class="window-title" style="margin-left: 0.45rem;" data-i18n="win_title">
-              AI-Team Desktop Studio v0.14.0 — Real WebView2 Interface
+              AI-Team Studio v0.14.0 — Video Presentation (EN Voice • RU Subtitles)
             </span>
           </div>
-          <div class="real-preview-tabs" role="tablist" aria-label="Studio Interface Views">
-            <button type="button" class="real-preview-tab active" data-preview="workspace" onclick="switchStudioPreviewTab('workspace', this)">
-              <span data-i18n="preview_tab_workspace">Workspace & Логи</span>
+          <div class="real-preview-tabs" role="group" aria-label="Subtitle Language">
+            <button type="button" class="real-preview-tab active" data-sub="ru" onclick="setVideoSubtitles('ru')">
+              RU Subtitles
             </button>
-            <button type="button" class="real-preview-tab" data-preview="chat" onclick="switchStudioPreviewTab('chat', this)">
-              <span data-i18n="preview_tab_chat">Чат техлида</span>
+            <button type="button" class="real-preview-tab" data-sub="en" onclick="setVideoSubtitles('en')">
+              EN Subtitles
             </button>
-            <button type="button" class="real-preview-tab" data-preview="context" onclick="switchStudioPreviewTab('context', this)">
-              <span data-i18n="preview_tab_context">Память и правила</span>
+            <button type="button" class="real-preview-tab" data-sub="off" onclick="setVideoSubtitles('off')">
+              Off
             </button>
           </div>
         </div>
 
-        <div class="real-preview-stage">
-          <img
-            id="real-studio-img"
-            src="assets/studio_workspace.png?v=20261217_realui"
-            alt="AI-Team Studio v0.14.0 Real Desktop IDE Interface"
-            class="real-studio-screenshot"
-            loading="eager"
-          />
+        <div class="real-preview-stage video-stage">
+          <video
+            id="studio-presentation-video"
+            class="studio-presentation-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="assets/studio_workspace.png?v=20261217_video"
+          >
+            <source src="assets/studio_presentation.mp4?v=20261217_video" type="video/mp4" />
+            <track kind="subtitles" srclang="ru" label="Русский" src="assets/subtitles_ru.vtt?v=20261217_video" default />
+            <track kind="subtitles" srclang="en" label="English" src="assets/subtitles_en.vtt?v=20261217_video" />
+          </video>
         </div>
 
         <div class="real-preview-caption-bar">
           <span class="real-preview-live-pill">
             <span class="real-preview-dot"></span>
-            <span>ACTUAL v0.14.0 DESKTOP UI</span>
+            <span>1080P HD • EN VOICEOVER • RU/EN SUBS</span>
           </span>
-          <span id="real-preview-caption" class="real-preview-caption-text">
-            Модульный DAG-пайплайн, 5 агентов (Planner, Designer, Coder, Tester, Reviewer), живой поток логов и телеметрия в реальном времени.
+          <span class="real-preview-caption-text" data-i18n="video_caption">
+            Полноценный видео-обзор реального интерфейса AI-Team Studio v0.14.0: DAG-пайплайн, 5 агентов, Чат техлида и Governance Engine.
           </span>
         </div>
       </div>
@@ -482,6 +487,6 @@
   </footer>
 
   <script src="data/site_data.js?v=20261217_v14"></script>
-  <script src="app.js?v=20261217_realui"></script>
+  <script src="app.js?v=20261217_video"></script>
 </body>
 </html>

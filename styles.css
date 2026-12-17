@@ -2347,3 +2347,30 @@ pre::-webkit-scrollbar-thumb:hover {
     text-align: center;
   }
 }
+
+
+/* ==========================================================================
+   1080p Product Presentation Video Player & Precision Subtitles (::cue)
+   ========================================================================== */
+.video-stage {
+  background: #09090b;
+  position: relative;
+}
+
+.studio-presentation-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #09090b;
+  outline: none;
+}
+
+.studio-presentation-video::cue {
+  background-color: rgba(9, 9, 11, 0.86);
+  color: #fafafa;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-shadow: none;
+}
