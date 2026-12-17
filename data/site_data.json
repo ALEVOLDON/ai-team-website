@@ -2,15 +2,15 @@
   "meta": {
     "name": "AI-Team Studio",
     "package_name": "ai-team",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "description": "Autonomous Multi-Agent Development Studio",
     "author": "Vladimir Rybalsky",
     "python_requires": ">=3.9"
   },
   "metrics": {
-    "total_releases": 14,
-    "test_suites": 24,
-    "total_tests": 228,
+    "total_releases": 15,
+    "test_suites": 25,
+    "total_tests": 235,
     "agents_count": 5,
     "avg_project_cost": "$0.008",
     "supported_stacks": [
@@ -18,9 +18,45 @@
       "JavaScript (Node.js)",
       "Static Web (HTML/CSS/JS)"
     ],
-    "last_synced": "2026-12-17 21:40"
+    "last_synced": "2026-12-17 21:50"
   },
   "devlog": [
+    {
+      "id": "release-0.14.0",
+      "version": "0.14.0",
+      "date": "2026-12-17",
+      "title": "Обзор релиза v0.14.0: Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup",
+      "title_en": "Release Overview v0.14.0: Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup",
+      "author": "Vladimir Rybalsky",
+      "type": "voice_and_text",
+      "badge": "Новый релиз",
+      "badge_en": "New Release",
+      "audio_url": null,
+      "audio_url_en": null,
+      "duration": "01:45",
+      "voice_script": "Версия 0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Дата выхода: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
+      "voice_script_en": "Release v0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Released on: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Explore the full release notes below. Happy engineering!",
+      "summary": "В обновлении v0.14.0 мы сфокусировались на ключевых направлениях: 🛡️ Безопасность и аудит, ⚡ Производительность, архитектура и тесты, 🧠 Governance Engine, Context Inspector и UX.",
+      "summary_en": "In release v0.14.0 we focused on key engineering domains: 🛡️ Безопасность и аудит, ⚡ Производительность, архитектура и тесты, 🧠 Governance Engine, Context Inspector и UX.",
+      "highlights": [
+        "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
+        "**Политика безопасности хуков (`hooks.py`):** добавлен `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
+        "**Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.",
+        "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов)."
+      ],
+      "highlights_en": [
+        "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
+        "**Политика безопасности хуков (`hooks.py`):** added `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
+        "**Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.",
+        "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов)."
+      ],
+      "tags": [
+        "UI & Desktop",
+        "Security & Sandbox",
+        "LLM & Models",
+        "Multi-Stack"
+      ]
+    },
     {
       "id": "release-0.13.0",
       "version": "0.13.0",
@@ -29,11 +65,11 @@
       "title_en": "Release Overview v0.13.0: Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector",
       "author": "Vladimir Rybalsky",
       "type": "voice_and_text",
-      "badge": "Новый релиз",
-      "badge_en": "New Release",
+      "badge": "Обновление студии",
+      "badge_en": "Studio Update",
       "audio_url": "audio/v0.13.0.mp3",
       "audio_url_en": "audio/v0.13.0_en.mp3",
-      "duration": "01:45",
+      "duration": "01:20",
       "voice_script": "Версия 0.13.0, Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector. Дата выхода: 2026-10-21. **Разделение монолитного шаблона на 3 чистых модуля**. **Мультипровайдерная таблица цен `MODEL_PRICING_PER_1M`**. **Защита от сбоев кодировки `cp1251` (Charmap Error Prevention)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
       "voice_script_en": "Release v0.13.0, Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector. Released on: 2026-10-21. **Decoupled monolithic template into 3 clean modules**. **Multi-provider pricing table `MODEL_PRICING_PER_1M`**. **`cp1251` encoding crash prevention (Charmap Error Prevention)**. Explore the full release notes below. Happy engineering!",
       "summary": "В обновлении v0.13.0 мы сфокусировались на ключевых направлениях: 🧩 Модульная архитектура UI, 💰 Универсальный биллинг моделей & Защита бюджета, 🪟 Нативный UTF-8 Sandbox для Windows, 🛠️ Эргономичная панель действий и ручной ресайзер.",
@@ -490,6 +526,74 @@
   ],
   "releases": [
     {
+      "version": "0.14.0",
+      "date": "2026-12-17",
+      "subtitle": "Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup",
+      "tags": [
+        "UI & Desktop",
+        "Security & Sandbox",
+        "LLM & Models",
+        "Multi-Stack"
+      ],
+      "sections": [
+        {
+          "title": "🛡️ Безопасность и аудит",
+          "items": [
+            "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
+            "**Политика безопасности хуков (`hooks.py`):** добавлен `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
+            "**Усиление песочницы и `CodeGuard`:** заблокированы опасные `python -m` модули (`timeit`, `runpy`, `code`, `pydoc`, `pty` и др.) в `sandbox.py`; расширены AST-проверки `CodeGuard` (`builtins.eval/exec/compile/__import__`, `runpy`, `pty`, `webbrowser`).",
+            "**Упаковка и CI:** отключена запись генерируемого `ai_team/ui/template.html` в рантайме (`sync_bundle=False`), удалены дубль `template.html` и устаревший `setup.py`, оптимизирована `icon.png` (1.13 МБ → 90 КБ), в CI добавлен быстрый джоб `lint-and-fast-tests` (`ruff`, `python -m build`, `pytest -m \"not slow\"`)."
+          ]
+        },
+        {
+          "title": "⚡ Производительность, архитектура и тесты",
+          "items": [
+            "**Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.",
+            "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов).",
+            "**Расширение покрытия (`235` тестов):** добавлены прямые unit-тесты для `win_job`, `code_outline`, `agents/base`, `agents/designer` и `app.js` XSS-инвариантов."
+          ]
+        },
+        {
+          "title": "🧠 Governance Engine, Context Inspector и UX",
+          "items": [
+            "**Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.",
+            "**Пресет `gemini-cloud` и Precision IDE Redesign:** добавлен облачный пресет Gemini Flash Full Cloud, обновлён двуязычный RU/EN интерфейс без системных эмодзи."
+          ]
+        }
+      ],
+      "sections_en": [
+        {
+          "title": "🛡️ Безопасность и аудит",
+          "items": [
+            "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
+            "**Политика безопасности хуков (`hooks.py`):** added `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
+            "**Усиление sandbox и `CodeGuard`:** заблокированы опасные `python -m` модули (`timeit`, `runpy`, `code`, `pydoc`, `pty` и др.) в `sandbox.py`; расширены AST-проверки `CodeGuard` (`builtins.eval/exec/compile/__import__`, `runpy`, `pty`, `webbrowser`).",
+            "**Упаковка и CI:** отключена запись генерируемого `ai_team/ui/template.html` в рантайме (`sync_bundle=False`), удалены дубль `template.html` и устаревший `setup.py`, оптимизирована `icon.png` (1.13 МБ → 90 КБ), в CI added быстрый джоб `lint-and-fast-tests` (`ruff`, `python -m build`, `pytest -m \"not slow\"`)."
+          ]
+        },
+        {
+          "title": "⚡ Производительность, архитектура и тесты",
+          "items": [
+            "**Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.",
+            "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов).",
+            "**Расширение покрытия (`235` tests):** добавлены прямые unit-тесты для `win_job`, `code_outline`, `agents/base`, `agents/designer` и `app.js` XSS-инвариантов."
+          ]
+        },
+        {
+          "title": "🧠 Governance Engine, Context Inspector и UX",
+          "items": [
+            "**Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.",
+            "**Пресет `gemini-cloud` и Precision IDE Redesign:** added облачный пресет Gemini Flash Full Cloud, обновлён двуязычный RU/EN интерфейс без системных эмодзи."
+          ]
+        }
+      ],
+      "voice_summary": "Версия 0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Дата выхода: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
+      "voice_summary_en": "Release v0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Released on: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Explore the full release notes below. Happy engineering!",
+      "audio_file": null,
+      "audio_file_en": null,
+      "is_latest": true
+    },
+    {
       "version": "0.13.0",
       "date": "2026-10-21",
       "subtitle": "Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector",
@@ -618,7 +722,7 @@
       "voice_summary_en": "Release v0.13.0, Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector. Released on: 2026-10-21. **Decoupled monolithic template into 3 clean modules**. **Multi-provider pricing table `MODEL_PRICING_PER_1M`**. **`cp1251` encoding crash prevention (Charmap Error Prevention)**. Explore the full release notes below. Happy engineering!",
       "audio_file": "audio/v0.13.0.mp3",
       "audio_file_en": "audio/v0.13.0_en.mp3",
-      "is_latest": true
+      "is_latest": false
     },
     {
       "version": "0.12.0",
