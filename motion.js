@@ -74,9 +74,9 @@
     }));
 
     function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      width = Math.max(320, Math.floor(rect.width));
-      height = width < 640 ? 440 : 620;
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(300, Math.floor(rect.width));
+      height = Math.max(300, Math.floor(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -111,14 +111,11 @@
 
       const fov = 4.5;
       const scale = fov / (fov + z2 + 2.5);
-      // Isotropic 3D radius prevents horizontal squishing on narrow mobile viewports
-      const isMobile = width < 640;
-      const baseRadius = isMobile ? Math.min(width * 0.42, height * 0.4) : Math.min(width * 0.27, height * 0.46);
-      const radiusX = isMobile ? baseRadius * 0.92 : baseRadius * 1.18;
-      const radiusY = baseRadius;
+      // Strict 1:1 isotropic radius so 3D geometry never stretches or squishes at any aspect ratio
+      const r = Math.min(width, height) * 0.38;
       return {
-        sx: width * 0.5 + x1 * radiusX * scale,
-        sy: height * 0.44 + y2 * radiusY * scale,
+        sx: width * 0.5 + x1 * r * scale,
+        sy: height * 0.46 + y2 * r * scale,
         z: z2,
         scale,
         core: p.core,
