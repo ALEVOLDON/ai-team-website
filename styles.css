@@ -2606,3 +2606,36 @@ pre::-webkit-scrollbar-thumb:hover {
   .studio-thumbs-strip { grid-template-columns: 1fr; }
   .arch-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   3D Precision Wireframe DAG Canvas & 3D Tilt Acceleration
+   ========================================================================== */
+.hero {
+  position: relative;
+}
+
+.hero > *:not(.hero-3d-canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 1280px);
+  height: 560px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 35%, transparent 100%);
+}
+
+.arch-card,
+.price-card,
+.metric-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
