@@ -9,13 +9,13 @@
     "type": "voice_and_text",
     "badge": "Новый релиз",
     "badge_en": "New Release",
-    "audio_url": null,
-    "audio_url_en": null,
+    "audio_url": "audio/v0.14.0.mp3",
+    "audio_url_en": "audio/v0.14.0_en.mp3",
     "duration": "01:45",
     "voice_script": "Версия 0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Дата выхода: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
-    "voice_script_en": "Release v0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Released on: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Explore the full release notes below. Happy engineering!",
+    "voice_script_en": "Release v0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Released on: 2026-12-17. **Eliminated DOM-XSS in pywebview UI:** replaced all interpolated inline `onclick` handlers in `app.js` with `data-*` attributes and a single delegated click listener; fixed double-escaping in kickoff cards and added Node.js XSS tests.. **4.4x faster startup & test suite:** cached a shared `ssl.SSLContext` in `LLMClient` to eliminate repeated CA bundle loads; removed real HTTP timeouts in `test_cli_approve_with_action_option` and fixed the Click 9.0 deprecation warning.. **Context Governance Engine:** added Memory, Rules, Hooks, and Skills subsystems with CLI/GUI management, blocking-hook auto-feedback into the Coder rework loop, Context Inspector, and built-in presets.. Explore the full release notes below. Happy engineering!",
     "summary": "В обновлении v0.14.0 мы сфокусировались на ключевых направлениях: 🛡️ Безопасность и аудит, ⚡ Производительность, архитектура и тесты, 🧠 Governance Engine, Context Inspector и UX.",
-    "summary_en": "In release v0.14.0 we focused on key engineering domains: 🛡️ Безопасность и аудит, ⚡ Производительность, архитектура и тесты, 🧠 Governance Engine, Context Inspector и UX.",
+    "summary_en": "In release v0.14.0 we focused on key engineering domains: Security Hardening & Audit, Performance, Modular Architecture & Tests, Governance Engine, Context Inspector & UX.",
     "highlights": [
       "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
       "**Политика безопасности хуков (`hooks.py`):** добавлен `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
@@ -23,10 +23,10 @@
       "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов)."
     ],
     "highlights_en": [
-      "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
-      "**Политика безопасности хуков (`hooks.py`):** added `ALLOWED_HOOK_EXECUTABLES`, блокировка опасных команд и деструктивных `git`-подкоманд (`push`, `reset`, `clean`, `rebase`, `config`).",
-      "**Ускорение запуска и tests в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.",
-      "**Модульный оркестратор (`ai_team/orchestrator_modules/`):** `orchestrator.py` декомпозирован с 2 087 до 261 строки (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`); разорваны все циклические импорты в пакете (`0` циклов)."
+      "**Eliminated DOM-XSS in pywebview UI:** replaced all interpolated inline `onclick` handlers in `app.js` with `data-*` attributes and a single delegated click listener; fixed double-escaping in kickoff cards and added Node.js XSS tests.",
+      "**Hook execution security policy (`hooks.py`):** added `ALLOWED_HOOK_EXECUTABLES`, dangerous command pattern blocking, and destructive git subcommand restrictions (`push`, `reset`, `clean`, `rebase`, `config`).",
+      "**4.4x faster startup & test suite:** cached a shared `ssl.SSLContext` in `LLMClient` to eliminate repeated CA bundle loads; removed real HTTP timeouts in `test_cli_approve_with_action_option` and fixed the Click 9.0 deprecation warning.",
+      "**Modular Orchestrator (`ai_team/orchestrator_modules/`):** decomposed `orchestrator.py` from 2,087 down to 261 lines (`verification.py`, `hitl.py`, `execution.py`, `pipeline.py`) and resolved all circular imports across the package (0 cycles)."
     ],
     "tags": [
       "UI & Desktop",
