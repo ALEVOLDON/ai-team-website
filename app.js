@@ -1,3 +1,5 @@
+function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g, '%27'); }
+
 /**
  * AI-Team Studio — Frontend Engine with Full Bilingual (EN/RU) & Mobile Support
  */
@@ -14,7 +16,7 @@
   // i18n Dictionary
   const I18N = {
     ru: {
-      devlog_show_all: "Показать все 14 обзоров релиза ↓",
+      devlog_show_all: "Показать все 15 обзоров релиза ↓",
       devlog_show_less: "Свернуть до 3 свежих обзоров ↑",
       featured_badge: "СВЕЖИЙ РЕЛИЗ СТУДИИ",
       nav_demo: "Интерактивное демо",
@@ -24,13 +26,13 @@
       nav_pricing: "Тарифы",
       nav_add_review: "Записать обзор",
       nav_get_pro: "Studio Pro",
-      hero_eyebrow: "Актуальный релиз v0.13.0 • Автономная разработка на GPU и в облаке",
+      hero_eyebrow: "Актуальный релиз v0.14.0 • Автономная разработка на GPU и в облаке",
       hero_title_1: "Ваша персональная команда",
       hero_title_2: "ИИ-инженеров",
       hero_title_3: "в одном десктопном окне",
       hero_sub: "Вы ставите цель как Team Lead — 5 специализированных агентов проектируют архитектуру (DAG), создают дизайн, пишут чистый код, прогоняют реальные тесты в песочнице и коммитят результат в Git. С живой голосовой озвучкой и расходами от $0.00.",
       hero_listen_latest: "Слушать обзор свежей версии",
-      hero_view_changelog: "Смотреть все 14 релизов",
+      hero_view_changelog: "Смотреть все 15 релизов",
       hero_run_sim: "Запустить симуляцию команды",
       metric_build: "Актуальная сборка",
       metric_releases: "Мажорных обновлений",
@@ -111,7 +113,7 @@
       footer_col_ecosystem: "Экосистема & Код",
       footer_nav_demo: "Интерактивная песочница",
       footer_nav_devlog: "Голосовой девлог релизов",
-      footer_nav_changelog: "Журнал всех 14 версий",
+      footer_nav_changelog: "Журнал всех 15 версий",
       footer_nav_showcase: "Готовые проекты студии",
       footer_nav_pricing: "Early Bird Лицензии",
       footer_agent_planner: "Lead Architect (Planner)",
@@ -131,7 +133,7 @@
       author_name: "Vladimir Rybalsky",
     },
     en: {
-      devlog_show_all: "Show all 14 release reviews ↓",
+      devlog_show_all: "Show all 15 release reviews ↓",
       devlog_show_less: "Collapse to 3 latest reviews ↑",
       featured_badge: "LATEST STUDIO RELEASE",
       nav_demo: "Interactive Demo",
@@ -141,13 +143,13 @@
       nav_pricing: "Pricing",
       nav_add_review: "Add Review",
       nav_get_pro: "Studio Pro",
-      hero_eyebrow: "Latest Release v0.13.0 • Autonomous Engineering on GPU & Cloud",
+      hero_eyebrow: "Latest Release v0.14.0 • Autonomous Engineering on GPU & Cloud",
       hero_title_1: "Your Personal Autonomous",
       hero_title_2: "AI Engineering Crew",
       hero_title_3: "in a Single Desktop Window",
       hero_sub: "You set the goal as Team Lead — 5 specialized AI agents design the architecture (DAG), craft UI tokens, write clean idiomatic code, run real sandboxed tests, and commit to Git. Featuring real-time voice dialogue and costs from $0.00.",
       hero_listen_latest: "Listen to Latest Release Note",
-      hero_view_changelog: "Explore All 14 Release Notes",
+      hero_view_changelog: "Explore All 15 Release Notes",
       hero_run_sim: "Run Crew Simulation",
       metric_build: "Current Build",
       metric_releases: "Major Releases",
@@ -228,7 +230,7 @@
       footer_col_ecosystem: "Ecosystem & Code",
       footer_nav_demo: "Interactive Simulator",
       footer_nav_devlog: "Voice Release Devlog",
-      footer_nav_changelog: "Changelog of All 14 Releases",
+      footer_nav_changelog: "Changelog of All 15 Releases",
       footer_nav_showcase: "Built Project Showcase",
       footer_nav_pricing: "Early Bird Commercial License",
       footer_agent_planner: "Lead Architect (Planner)",
@@ -396,7 +398,7 @@
         <h3 class="featured-title">${escapeHtml(featTitle)}</h3>
         <div class="voice-player" id="${featPlayerId}">
           <button class="play-btn" title="Listen"
-            onclick="toggleVoicePlayer('${featPlayerId}', '${featAudio ? encodeURIComponent(featAudio) : ""}', '${encodeURIComponent(featScript)}')">
+            onclick="toggleVoicePlayer('${featPlayerId}', '${featAudio ? safeEncodeUri(featAudio) : ""}', '${safeEncodeUri(featScript)}')">
             <span class="play-icon" id="icon-${featPlayerId}">▶</span>
           </button>
           <div class="voice-waveform">
@@ -442,7 +444,7 @@
 
           <div class="voice-player" id="${playerId}">
             <button class="play-btn" title="Listen"
-              onclick="toggleVoicePlayer('${playerId}', '${postAudio ? encodeURIComponent(postAudio) : ""}', '${encodeURIComponent(script)}')">
+              onclick="toggleVoicePlayer('${playerId}', '${postAudio ? safeEncodeUri(postAudio) : ""}', '${safeEncodeUri(script)}')">
               <span class="play-icon" id="icon-${playerId}">▶</span>
             </button>
             <div class="voice-waveform">
@@ -601,7 +603,7 @@
       .map((rel, idx) => {
         const isCollapsed = idx > 2 && !query;
         const voiceText = currentLang === "en" && rel.voice_summary_en ? rel.voice_summary_en : (rel.voice_summary || rel.subtitle);
-        const encodedVoice = encodeURIComponent(voiceText);
+        const encodedVoice = safeEncodeUri(voiceText);
         const playerId = `rel-voice-${rel.version.replace(/\./g, "_")}`;
 
         const tagsHtml = (rel.tags || [])
@@ -638,7 +640,7 @@
             <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;" onclick="event.stopPropagation()">
               ${tagsHtml}
               <button class="btn btn-secondary btn-sm" id="${playerId}"
-                onclick="toggleVoicePlayer('${playerId}', '${relAudio ? encodeURIComponent(relAudio) : ""}', '${encodedVoice}')">
+                onclick="toggleVoicePlayer('${playerId}', '${relAudio ? safeEncodeUri(relAudio) : ""}', '${encodedVoice}')">
                 <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> ${currentLang === "ru" ? "Слушать" : "Listen"}
               </button>
               <button class="btn btn-secondary btn-sm" onclick="toggleReleaseCard(${idx})">▼</button>

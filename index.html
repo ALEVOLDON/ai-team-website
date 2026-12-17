@@ -9,244 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261022_02" />
-  <style>
-    /* Embedded Footer Styles for Guaranteed Cache-Proof Rendering */
-    .footer {
-      margin-top: 5rem;
-      border-top: 1px solid var(--border-subtle, #334155);
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(2, 6, 23, 0.98) 100%);
-      position: relative;
-      overflow: hidden;
-      color: #94a3b8;
-    }
-    .footer::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent 0%, #38bdf8 25%, #a855f7 75%, transparent 100%);
-      opacity: 0.8;
-    }
-    .footer-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.8rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-status-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .footer-status-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono, monospace);
-      font-weight: 600;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-    }
-    .footer-status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #34d399;
-      box-shadow: 0 0 8px #34d399;
-      animation: pulse-dot 2s infinite ease-in-out;
-    }
-    .footer-badge-pill {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.73rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle, #334155);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .footer-status-right {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.76rem;
-      color: #64748b;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1.15fr 1.35fr 1.15fr;
-      gap: 2.8rem;
-      padding: 3rem 0 2.8rem;
-    }
-    .footer-col {
-      display: flex;
-      flex-direction: column;
-    }
-    .footer-brand-title {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 0.85rem;
-    }
-    .footer-brand-desc {
-      font-size: 0.84rem;
-      line-height: 1.6;
-      color: #94a3b8;
-      margin-bottom: 1.2rem;
-    }
-    .footer-author-card {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 0.85rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-subtle, #334155);
-      border-radius: 8px;
-      margin-bottom: 1rem;
-    }
-    .footer-author-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .footer-author-meta { font-size: 0.76rem; }
-    .footer-author-name { font-weight: 700; color: #f8fafc; }
-    .footer-author-role { color: #64748b; font-size: 0.72rem; }
-    .footer-security-note {
-      font-size: 0.74rem;
-      color: #94a3b8;
-      line-height: 1.45;
-      background: rgba(14, 165, 233, 0.05);
-      border-left: 2px solid #38bdf8;
-      padding: 0.45rem 0.7rem;
-      border-radius: 0 4px 4px 0;
-    }
-    .footer-col-heading {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #f8fafc;
-      margin-bottom: 1.15rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .footer-col-heading::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-subtle, #334155);
-      margin-left: 0.5rem;
-    }
-    .footer-link-list {
-      list-style: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .footer-link-list li {
-      list-style: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .footer-link-list li a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #94a3b8;
-      text-decoration: none !important;
-      font-size: 0.83rem;
-      transition: all 0.2s ease;
-      padding: 0.15rem 0;
-      width: 100%;
-    }
-    .footer-link-list li a:hover {
-      color: #38bdf8;
-      transform: translateX(3px);
-    }
-    .footer-agent-pill {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.66rem;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 0.1rem 0.4rem;
-      border-radius: 4px;
-      margin-left: auto;
-    }
-    .footer-bottom {
-      border-top: 1px solid var(--border-subtle, #334155);
-      padding: 1.5rem 0 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-    .footer-bottom-left {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .footer-bottom-links {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-    .footer-back-to-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle, #334155);
-      color: #cbd5e1;
-      font-size: 0.76rem;
-      font-family: var(--font-mono, monospace);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .footer-back-to-top:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: #38bdf8;
-      color: #38bdf8;
-      transform: translateY(-2px);
-    }
-    @media (max-width: 1024px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
-    }
-    @media (max-width: 640px) {
-      .footer-grid { grid-template-columns: 1fr; gap: 2rem; padding: 2.2rem 0 1.8rem; }
-      .footer-status-bar { flex-direction: column; align-items: flex-start; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=20261217_precision" />
 </head>
 <body>
 
@@ -256,7 +19,7 @@
       <a href="#" class="brand">
         <img src="assets/icon.png" alt="AI-Team Studio" class="brand-logo" onerror="this.style.display='none'" />
         <span>AI-Team</span>
-        <span class="version-pill" id="nav-version">v0.13.0</span>
+        <span class="version-pill" id="nav-version">v0.14.0</span>
       </a>
 
       <!-- Desktop Links -->
@@ -309,7 +72,7 @@
     <section class="hero">
       <div class="hero-eyebrow">
         <span class="pulse-dot"></span>
-        <span id="hero-release-banner" data-i18n="hero_eyebrow">Актуальный релиз v0.13.0 • Автономная разработка на GPU и в облаке</span>
+        <span id="hero-release-banner" data-i18n="hero_eyebrow">Актуальный релиз v0.14.0 • Автономная разработка на GPU и в облаке</span>
       </div>
 
       <h1>
@@ -329,7 +92,7 @@
         </button>
         <a href="#changelog" class="btn btn-secondary">
           <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-          <span data-i18n="hero_view_changelog">Смотреть историю всех 14 релизов</span>
+          <span data-i18n="hero_view_changelog">Смотреть историю всех 15 релизов</span>
         </a>
         <button class="btn btn-secondary" onclick="runDemoSimulation()">
           <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -340,15 +103,15 @@
       <!-- Живая статистика из репозитория -->
       <div class="metrics-strip">
         <div class="metric-card">
-          <div class="metric-value" id="metric-version">v0.13.0</div>
+          <div class="metric-value" id="metric-version">v0.14.0</div>
           <div class="metric-label" data-i18n="metric_build">Актуальная сборка</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value" id="metric-releases">14</div>
+          <div class="metric-value" id="metric-releases">15</div>
           <div class="metric-label" data-i18n="metric_releases">Мажорных обновлений</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value" id="metric-tests">167+</div>
+          <div class="metric-value" id="metric-tests">235</div>
           <div class="metric-label" data-i18n="metric_tests">Системных тестов Pytest</div>
         </div>
         <div class="metric-card">
@@ -408,7 +171,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="agent-info-title">Planner <span style="font-size:0.65rem; background:rgba(56,189,248,0.2); color:#38bdf8; padding:1px 5px; border-radius:4px;">LEAD</span></div>
+                  <div class="agent-info-title">Planner <span class="agent-lead-tag">LEAD</span></div>
                   <div class="agent-role-sub">Architecture & DAG</div>
                   <span class="agent-model-badge">gemini-3.5-flash / nemotron</span>
                 </div>
@@ -805,11 +568,11 @@
             <span data-i18n="footer_status_label">СИСТЕМНЫЙ СТАТУС: В СЕТИ</span>
           </div>
           <span class="footer-badge-pill">100% Offline / Local LLM</span>
-          <span class="footer-badge-pill">Pytest 197/197 Passed</span>
+          <span class="footer-badge-pill">Pytest 235/235 Passed</span>
           <span class="footer-badge-pill">Zero Data Leakage</span>
         </div>
         <div class="footer-status-right">
-          <span>AI-Team Studio v0.13.0 Stable • Windows WebView2</span>
+          <span>AI-Team Studio v0.14.0 Stable • Windows WebView2</span>
         </div>
       </div>
 
@@ -842,7 +605,7 @@
           <ul class="footer-link-list" style="list-style:none; padding:0; margin:0;">
             <li style="list-style:none;"><a href="#studio-demo" data-i18n="footer_nav_demo" style="text-decoration:none;">Интерактивная песочница</a></li>
             <li style="list-style:none;"><a href="#devlog" data-i18n="footer_nav_devlog" style="text-decoration:none;">Голосовой девлог релизов</a></li>
-            <li style="list-style:none;"><a href="#changelog" data-i18n="footer_nav_changelog" style="text-decoration:none;">Журнал всех 14 версий</a></li>
+            <li style="list-style:none;"><a href="#changelog" data-i18n="footer_nav_changelog" style="text-decoration:none;">Журнал всех 15 версий</a></li>
             <li style="list-style:none;"><a href="#showcase" data-i18n="footer_nav_showcase" style="text-decoration:none;">Готовые проекты студии</a></li>
             <li style="list-style:none;"><a href="#pricing" data-i18n="footer_nav_pricing" style="text-decoration:none;">Early Bird Лицензии</a></li>
           </ul>
@@ -917,6 +680,6 @@
   </footer>
 
   <script src="data/site_data.js?v=20261022_02"></script>
-  <script src="app.js?v=20261022_02"></script>
+  <script src="app.js?v=20261217_precision"></script>
 </body>
 </html>
