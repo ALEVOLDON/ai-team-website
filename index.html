@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217_precision2" />
+  <link rel="stylesheet" href="styles.css?v=20261217_realui" />
 </head>
 <body>
 
@@ -125,246 +125,48 @@
       </div>
 
       <!-- Интерактивный симулятор окна AI-Team Studio -->
-      <div class="studio-showcase-window" id="studio-demo">
-        <div class="window-titlebar">
+      <!-- Реальный интерфейс AI-Team Studio v0.14.0 -->
+      <div class="studio-showcase-window real-studio-preview" id="studio-demo">
+        <div class="window-titlebar real-preview-bar">
           <div class="window-dots">
             <span class="win-dot red"></span>
             <span class="win-dot yellow"></span>
             <span class="win-dot green"></span>
-            <span class="window-title" style="margin-left: 0.4rem;" data-i18n="win_title">
-              AI-Team Desktop Studio (WebView2) — Кликните на агента или запустите демо
+            <span class="window-title" style="margin-left: 0.45rem;" data-i18n="win_title">
+              AI-Team Desktop Studio v0.14.0 — Real WebView2 Interface
             </span>
           </div>
-          <div class="studio-controls">
-            <button class="btn btn-secondary btn-sm" onclick="runDemoSimulation()" id="sim-btn" data-i18n="win_run_btn">
-              Запустить симуляцию
+          <div class="real-preview-tabs" role="tablist" aria-label="Studio Interface Views">
+            <button type="button" class="real-preview-tab active" data-preview="workspace" onclick="switchStudioPreviewTab('workspace', this)">
+              <span data-i18n="preview_tab_workspace">Workspace & Логи</span>
+            </button>
+            <button type="button" class="real-preview-tab" data-preview="chat" onclick="switchStudioPreviewTab('chat', this)">
+              <span data-i18n="preview_tab_chat">Чат техлида</span>
+            </button>
+            <button type="button" class="real-preview-tab" data-preview="context" onclick="switchStudioPreviewTab('context', this)">
+              <span data-i18n="preview_tab_context">Память и правила</span>
             </button>
           </div>
         </div>
 
-        <div class="studio-body">
-          <!-- Карточки 5 агентов -->
-          <div class="agents-grid">
-            <!-- 1. Planner -->
-            <div class="agent-card agent-planner active" id="demo-agent-planner" onclick="selectDemoAgent('planner')">
-              <div class="agent-meta">
-                <div class="agent-icon-box">
-                  <svg class="pixel-agent-sprite" viewBox="0 0 16 16">
-                    <rect class="planner-spark" x="4" y="0" width="1" height="1" fill="#7dd3fc"/>
-                    <rect class="planner-spark" x="11" y="1" width="1" height="1" fill="#bae6fd"/>
-                    <rect class="planner-spark" x="8" y="0" width="1" height="1" fill="#ffffff"/>
-                    <rect x="5" y="2" width="6" height="1" fill="#0369a1"/>
-                    <rect x="4" y="3" width="8" height="1" fill="#0284c7"/>
-                    <rect x="5" y="4" width="6" height="2" fill="#fed7aa"/>
-                    <rect x="6" y="4" width="1" height="1" fill="#0f172a"/>
-                    <rect x="9" y="4" width="1" height="1" fill="#0f172a"/>
-                    <rect x="4" y="6" width="8" height="2" fill="#0284c7"/>
-                    <rect x="3" y="8" width="10" height="2" fill="#0369a1"/>
-                    <rect x="3" y="9" width="1" height="2" fill="#fed7aa"/>
-                    <rect x="12" y="9" width="1" height="2" fill="#fed7aa"/>
-                    <rect x="4" y="10" width="8" height="3" fill="#075985"/>
-                    <rect class="blueprint-glow" x="5" y="11" width="6" height="1" fill="#38bdf8"/>
-                    <rect x="4" y="10" width="1" height="3" fill="#7dd3fc"/>
-                    <rect x="11" y="10" width="1" height="3" fill="#7dd3fc"/>
-                    <rect x="5" y="14" width="2" height="1" fill="#0f172a"/>
-                    <rect x="9" y="14" width="2" height="1" fill="#0f172a"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="agent-info-title">Planner <span class="agent-lead-tag">LEAD</span></div>
-                  <div class="agent-role-sub">Architecture & DAG</div>
-                  <span class="agent-model-badge">gemini-3.5-flash / nemotron</span>
-                </div>
-              </div>
-              <span class="agent-state-pill" id="state-planner">ACTIVE</span>
-            </div>
-
-            <!-- 2. Designer -->
-            <div class="agent-card agent-designer" id="demo-agent-designer" onclick="selectDemoAgent('designer')">
-              <div class="agent-meta">
-                <div class="agent-icon-box">
-                  <svg class="pixel-agent-sprite" viewBox="0 0 16 16">
-                    <rect x="5" y="1" width="6" height="2" fill="#be185d"/>
-                    <rect x="4" y="2" width="8" height="1" fill="#db2777"/>
-                    <rect x="11" y="0" width="2" height="2" fill="#f472b6"/>
-                    <rect x="5" y="3" width="6" height="3" fill="#fed7aa"/>
-                    <rect x="6" y="4" width="1" height="1" fill="#0f172a"/>
-                    <rect x="9" y="4" width="1" height="1" fill="#0f172a"/>
-                    <rect x="4" y="6" width="8" height="2" fill="#f43f5e"/>
-                    <rect x="3" y="8" width="10" height="4" fill="#881337"/>
-                    <rect x="3" y="10" width="5" height="4" fill="#92400e"/>
-                    <rect x="4" y="11" width="1" height="1" fill="#38bdf8"/>
-                    <rect x="6" y="11" width="1" height="1" fill="#10b981"/>
-                    <rect x="5" y="12" width="1" height="1" fill="#facc15"/>
-                    <rect x="10" y="9" width="4" height="1" fill="#cbd5e1"/>
-                    <rect class="designer-sparkle" x="13" y="8" width="2" height="2" fill="#f472b6"/>
-                    <rect x="5" y="14" width="2" height="1" fill="#0f172a"/>
-                    <rect x="9" y="14" width="2" height="1" fill="#0f172a"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="agent-info-title">Designer</div>
-                  <div class="agent-role-sub">UI/UX Tokens & SVG</div>
-                  <span class="agent-model-badge">gemini-3.5-flash-lite</span>
-                </div>
-              </div>
-              <span class="agent-state-pill" id="state-designer">IDLE</span>
-            </div>
-
-            <!-- 3. Coder -->
-            <div class="agent-card agent-coder" id="demo-agent-coder" onclick="selectDemoAgent('coder')">
-              <div class="agent-meta">
-                <div class="agent-icon-box">
-                  <svg class="pixel-agent-sprite" viewBox="0 0 16 16">
-                    <rect x="6" y="1" width="4" height="1" fill="#047857"/>
-                    <rect x="5" y="2" width="6" height="2" fill="#059669"/>
-                    <rect x="5" y="4" width="6" height="2" fill="#fed7aa"/>
-                    <rect x="6" y="4" width="1" height="1" fill="#10b981"/>
-                    <rect x="9" y="4" width="1" height="1" fill="#10b981"/>
-                    <rect x="4" y="6" width="8" height="2" fill="#059669"/>
-                    <rect x="2" y="7" width="12" height="7" fill="#022c22"/>
-                    <rect x="3" y="8" width="10" height="5" fill="#064e3b"/>
-                    <g class="coder-code-line">
-                      <rect x="4" y="9" width="4" height="1" fill="#34d399"/>
-                      <rect x="9" y="9" width="3" height="1" fill="#6ee7b7"/>
-                      <rect x="4" y="11" width="6" height="1" fill="#10b981"/>
-                      <rect x="11" y="11" width="1" height="1" fill="#a7f3d0"/>
-                    </g>
-                    <g class="coder-hands">
-                      <rect x="4" y="14" width="2" height="1" fill="#fed7aa"/>
-                      <rect x="10" y="14" width="2" height="1" fill="#fed7aa"/>
-                    </g>
-                  </svg>
-                </div>
-                <div>
-                  <div class="agent-info-title">Coder</div>
-                  <div class="agent-role-sub">Implementation (GPU/Cloud)</div>
-                  <span class="agent-model-badge">gemma-4 / deepseek-v3</span>
-                </div>
-              </div>
-              <span class="agent-state-pill" id="state-coder">IDLE</span>
-            </div>
-
-            <!-- 4. Tester -->
-            <div class="agent-card agent-tester" id="demo-agent-tester" onclick="selectDemoAgent('tester')">
-              <div class="agent-meta">
-                <div class="agent-icon-box">
-                  <svg class="pixel-agent-sprite" viewBox="0 0 16 16">
-                    <rect class="tester-bubble" x="12" y="3" width="1" height="1" fill="#fef08a"/>
-                    <rect class="tester-bubble" x="10" y="4" width="1" height="1" fill="#ffffff"/>
-                    <rect class="tester-bubble" x="13" y="1" width="1" height="1" fill="#fde047"/>
-                    <rect x="3" y="2" width="5" height="2" fill="#78350f"/>
-                    <rect x="3" y="4" width="5" height="2" fill="#fed7aa"/>
-                    <rect x="4" y="4" width="1" height="1" fill="#0284c7"/>
-                    <rect x="6" y="4" width="1" height="1" fill="#0284c7"/>
-                    <rect x="2" y="6" width="7" height="6" fill="#f8fafc"/>
-                    <rect x="4" y="6" width="3" height="3" fill="#e2e8f0"/>
-                    <rect x="3" y="12" width="2" height="2" fill="#334155"/>
-                    <rect x="6" y="12" width="2" height="2" fill="#334155"/>
-                    <rect x="8" y="8" width="2" height="1" fill="#fed7aa"/>
-                    <rect x="11" y="6" width="2" height="2" fill="#94a3b8"/>
-                    <rect x="10" y="8" width="4" height="1" fill="#94a3b8"/>
-                    <rect x="9" y="9" width="6" height="5" fill="#64748b"/>
-                    <g class="tester-liquid">
-                      <rect x="10" y="10" width="4" height="1" fill="#fcd34d"/>
-                      <rect x="10" y="11" width="4" height="2" fill="#f59e0b"/>
-                      <rect x="11" y="13" width="2" height="1" fill="#d97706"/>
-                    </g>
-                  </svg>
-                </div>
-                <div>
-                  <div class="agent-info-title">QA Tester</div>
-                  <div class="agent-role-sub">UTF-8 Sandbox • Pytest</div>
-                  <span class="agent-model-badge">sandbox-runner</span>
-                </div>
-              </div>
-              <span class="agent-state-pill" id="state-tester">IDLE</span>
-            </div>
-
-            <!-- 5. Reviewer -->
-            <div class="agent-card agent-reviewer" id="demo-agent-reviewer" onclick="selectDemoAgent('reviewer')">
-              <div class="agent-meta">
-                <div class="agent-icon-box">
-                  <svg class="pixel-agent-sprite" viewBox="0 0 16 16">
-                    <rect x="3" y="1" width="7" height="2" fill="#3b0764"/>
-                    <rect x="2" y="3" width="9" height="1" fill="#581c87"/>
-                    <rect x="3" y="2" width="7" height="1" fill="#a855f7"/>
-                    <rect x="3" y="4" width="6" height="2" fill="#fed7aa"/>
-                    <rect class="reviewer-visor" x="5" y="4" width="3" height="1" fill="#c084fc"/>
-                    <rect x="2" y="6" width="7" height="6" fill="#4c1d95"/>
-                    <rect x="4" y="6" width="2" height="3" fill="#6b21a8"/>
-                    <rect x="3" y="12" width="2" height="2" fill="#1e1b4b"/>
-                    <rect x="6" y="12" width="2" height="2" fill="#1e1b4b"/>
-                    <rect x="9" y="5" width="5" height="1" fill="#7c3aed"/>
-                    <rect x="8" y="6" width="7" height="5" fill="#6d28d9"/>
-                    <rect x="9" y="6" width="5" height="5" fill="#1e1b4b"/>
-                    <rect x="11" y="8" width="1" height="1" fill="#e9d5ff"/>
-                    <g class="reviewer-laser">
-                      <rect x="9" y="8" width="5" height="1" fill="#f0abfc"/>
-                      <rect x="11" y="8" width="1" height="1" fill="#ffffff"/>
-                    </g>
-                    <rect x="12" y="11" width="2" height="3" fill="#4c1d95"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="agent-info-title">Reviewer</div>
-                  <div class="agent-role-sub">5D Matrix & Scoped Git</div>
-                  <span class="agent-model-badge">5D Quality Matrix</span>
-                </div>
-              </div>
-              <span class="agent-state-pill" id="state-reviewer">IDLE</span>
-            </div>
-          </div>
-
-          <!-- Терминал живых логов и 5D матрица -->
-          <div class="studio-RightPanel">
-            <div class="terminal-log-box" id="demo-logs">
-              <div class="log-line">
-                <span class="log-time">[23:30:01]</span>
-                <span class="log-tag planner">[PLANNER]</span>
-                <span>Decomposing goal into atomic Directed Acyclic Graph (DAG)...</span>
-              </div>
-              <div class="log-line">
-                <span class="log-time">[23:30:04]</span>
-                <span class="log-tag designer">[DESIGNER]</span>
-                <span>Generating UI tokens and Anti-Slop vector SVG icons...</span>
-              </div>
-              <div class="log-line">
-                <span class="log-time">[23:30:09]</span>
-                <span class="log-tag coder">[CODER]</span>
-                <span>Writing idiomatic code in isolated UTF-8 sandbox...</span>
-              </div>
-              <div class="log-line">
-                <span class="log-time">[23:30:14]</span>
-                <span class="log-tag tester">[TESTER]</span>
-                <span>Pytest suite: 24/24 passed (100% Green) + Launch OK!</span>
-              </div>
-              <div class="log-line">
-                <span class="log-time">[23:30:17]</span>
-                <span class="log-tag reviewer">[REVIEWER]</span>
-                <span>Verdict 5D Matrix: 9.6/10 (APPROVE) -> git commit feat(TASK-01)</span>
-              </div>
-            </div>
-
-            <div class="scorecard-5d">
-              <div class="scorecard-header">
-                <span>5D Tech Lead Scorecard</span>
-                <span style="color: #34d399;" id="demo-verdict">VERDICT: APPROVE (9.6 / 10)</span>
-              </div>
-              <div class="score-bars">
-                <div class="score-axis">Quality<strong>9.5</strong></div>
-                <div class="score-axis">Tests<strong>10.0</strong></div>
-                <div class="score-axis">Arch<strong>9.2</strong></div>
-                <div class="score-axis">Reqs<strong>9.5</strong></div>
-                <div class="score-axis">Security<strong>9.0</strong></div>
-              </div>
-            </div>
-          </div>
+        <div class="real-preview-stage">
+          <img
+            id="real-studio-img"
+            src="assets/studio_workspace.png?v=20261217_realui"
+            alt="AI-Team Studio v0.14.0 Real Desktop IDE Interface"
+            class="real-studio-screenshot"
+            loading="eager"
+          />
         </div>
 
-        <div class="window-statusbar">
-          <span data-i18n="win_status_1">Studio Ready • Preset: Gemini Conductor (Hybrid Local GPU + Cloud)</span>
-          <span data-i18n="win_status_2"> Speed: 48.6 tok/s • Cost: $0.000 (Local / Free Tier) • Voice: Gemini 3.8 Flash TTS </span>
+        <div class="real-preview-caption-bar">
+          <span class="real-preview-live-pill">
+            <span class="real-preview-dot"></span>
+            <span>ACTUAL v0.14.0 DESKTOP UI</span>
+          </span>
+          <span id="real-preview-caption" class="real-preview-caption-text">
+            Модульный DAG-пайплайн, 5 агентов (Planner, Designer, Coder, Tester, Reviewer), живой поток логов и телеметрия в реальном времени.
+          </span>
         </div>
       </div>
     </section>
@@ -680,6 +482,6 @@
   </footer>
 
   <script src="data/site_data.js?v=20261217_v14"></script>
-  <script src="app.js?v=20261217_v14"></script>
+  <script src="app.js?v=20261217_realui"></script>
 </body>
 </html>

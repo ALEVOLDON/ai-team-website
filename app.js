@@ -40,7 +40,7 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
       metric_crew: "5 Агентов",
       metric_crew_sub: "Architect • Designer • Coder • QA • Lead",
       metric_cost_sub: "Средняя цена создания проекта",
-      win_title: "AI-Team Desktop Studio (WebView2) — Кликните на агента или запустите демо",
+      preview_tab_workspace: "Workspace & Логи", preview_tab_chat: "Чат техлида", preview_tab_context: "Память и правила", win_title: "AI-Team Desktop Studio (WebView2) — Кликните на агента или запустите демо",
       win_run_btn: "Запустить рабочий цикл",
       win_status_1: "Studio Ready • Пресет: Gemini Conductor (Hybrid Local GPU + Cloud)",
       win_status_2: "Скорость: 48.6 tok/s • Расход: $0.000 (Local / Free Tier) • Озвучка: Gemini 3.8 Flash TTS ",
@@ -157,7 +157,7 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
       metric_crew: "5 Agents",
       metric_crew_sub: "Architect • Designer • Coder • QA • Lead",
       metric_cost_sub: "Average Cost per Project",
-      win_title: "AI-Team Desktop Studio (WebView2) — Click any agent or start demo loop",
+      win_title: "AI-Team Desktop Studio v0.14.0 — Real WebView2 Interface", preview_tab_workspace: "Workspace & Logs", preview_tab_chat: "Tech Lead Chat", preview_tab_context: "Governance & Memory", _orig_win_title: "AI-Team Desktop Studio (WebView2) — Click any agent or start demo loop",
       win_run_btn: "Run Workflow Loop",
       win_status_1: "Studio Ready • Preset: Gemini Conductor (Hybrid Local GPU + Cloud)",
       win_status_2: "Speed: 48.6 tok/s • Cost: $0.000 (Local / Free Tier) • Voice: Gemini 3.8 Flash TTS ",
@@ -877,4 +877,62 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
   };
 
   document.addEventListener("DOMContentLoaded", initSite);
+
+  /* ========================================================================
+     Real Studio v0.14.0 Preview Switcher
+     ======================================================================== */
+  const REAL_PREVIEW_VIEWS = {
+    workspace: {
+      src: "assets/studio_workspace.png?v=20261217_realui",
+      ru: "Модульный DAG-пайплайн, 5 агентов (Planner, Designer, Coder, Tester, Reviewer), живой поток логов и телеметрия в реальном времени.",
+      en: "Modular DAG pipeline, 5 autonomous agents (Planner, Designer, Coder, Tester, Reviewer), live event log stream, and real-time telemetry."
+    },
+    chat: {
+      src: "assets/studio_chat.png?v=20261217_realui",
+      ru: "Интерактивный Чат техлида с голосовым вводом Push-to-Talk и карточками мгновенного запуска проекта (Kickoff Studio).",
+      en: "Interactive Tech Lead Architect Chat with Push-to-Talk voice dialogue and 1-click Kickoff Studio launch cards."
+    },
+    context: {
+      src: "assets/studio_context.png?v=20261217_realui",
+      ru: "Governance Context Inspector: постоянная память (Memory), иерархические правила (Rules), безопасные хуки (Hooks) и ролевые скиллы (Skills).",
+      en: "Governance Context Inspector: persistent Memory, hierarchical Rules, allowlisted lifecycle Hooks, and reusable role Skills."
+    }
+  };
+
+  window.switchStudioPreviewTab = function (viewKey, btnEl) {
+    const view = REAL_PREVIEW_VIEWS[viewKey] || REAL_PREVIEW_VIEWS.workspace;
+    const img = document.getElementById("real-studio-img");
+    const cap = document.getElementById("real-preview-caption");
+    document.querySelectorAll(".real-preview-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.preview === viewKey);
+    });
+    if (img) {
+      img.style.opacity = "0.6";
+      img.src = view.src;
+      img.onload = () => { img.style.opacity = "1"; };
+    }
+    if (cap) {
+      cap.textContent = (typeof currentLang !== "undefined" && currentLang === "en") ? view.en : view.ru;
+    }
+  };
+
+  let _previewTourTimer = null;
+  window.runDemoSimulation = function () {
+    const el = document.getElementById("studio-demo");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (_previewTourTimer) clearInterval(_previewTourTimer);
+    const order = ["workspace", "chat", "context"];
+    let idx = 0;
+    window.switchStudioPreviewTab(order[idx]);
+    _previewTourTimer = setInterval(() => {
+      idx += 1;
+      if (idx >= order.length) {
+        clearInterval(_previewTourTimer);
+        _previewTourTimer = null;
+        return;
+      }
+      window.switchStudioPreviewTab(order[idx]);
+    }, 2200);
+  };
+
 })();

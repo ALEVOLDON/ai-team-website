@@ -2221,3 +2221,129 @@ pre::-webkit-scrollbar-thumb {
 pre::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.28);
 }
+
+
+/* ==========================================================================
+   Real AI-Team Studio v0.14.0 Desktop Preview Frame
+   ========================================================================== */
+.real-studio-preview {
+  overflow: hidden;
+  background: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+
+.real-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1rem;
+  background: #121216;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.real-preview-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #0a0a0c;
+  padding: 0.22rem;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.real-preview-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.34rem 0.72rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.real-preview-tab:hover {
+  color: #f4f4f5;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.real-preview-tab.active {
+  background: #fafafa;
+  color: #09090b;
+  font-weight: 600;
+}
+
+.real-preview-stage {
+  background: #09090b;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.real-studio-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.18s ease;
+}
+
+.real-preview-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  background: #101014;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  text-align: left;
+}
+
+.real-preview-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.real-preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.real-preview-caption-text {
+  flex: 1;
+  min-width: 240px;
+}
+
+@media (max-width: 640px) {
+  .real-preview-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .real-preview-tab {
+    flex: 1;
+    padding: 0.34rem 0.4rem;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+}
