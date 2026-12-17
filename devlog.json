@@ -14,7 +14,7 @@
     "duration": "01:45",
     "voice_script": "Версия 0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Дата выхода: 2026-12-17. **Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.. **Ускорение запуска и тестов в ~4×:** кэширование `ssl.SSLContext` в `LLMClient` устранило повторную загрузку системного CA-бандла; устранены реальные HTTP-таймауты в `test_cli_approve_with_action_option` и `DeprecationWarning` от Click 9.0.. **Движок управления контекстом (Governance):** добавлены подсистемы Memory, Rules, Hooks и Skills с CLI/GUI управлением, авто-фидбеком блокирующих хуков, Context Inspector и пресетами правил/скиллов.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.14.0, Governance Engine, Security Hardening, Modular Orchestrator & 4x Faster Startup. Released on: 2026-12-17. **Eliminated DOM-XSS in pywebview UI:** replaced all interpolated inline `onclick` handlers in `app.js` with `data-*` attributes and a single delegated click listener; fixed double-escaping in kickoff cards and added Node.js XSS tests.. **4.4x faster startup & test suite:** cached a shared `ssl.SSLContext` in `LLMClient` to eliminate repeated CA bundle loads; removed real HTTP timeouts in `test_cli_approve_with_action_option` and fixed the Click 9.0 deprecation warning.. **Context Governance Engine:** added Memory, Rules, Hooks, and Skills subsystems with CLI/GUI management, blocking-hook auto-feedback into the Coder rework loop, Context Inspector, and built-in presets.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.14.0 мы сфокусировались на ключевых направлениях: 🛡️ Безопасность и аудит, ⚡ Производительность, архитектура и тесты, 🧠 Governance Engine, Context Inspector и UX.",
+    "summary": "В обновлении v0.14.0 мы сфокусировались на ключевых направлениях: Безопасность и аудит, Производительность, архитектура и тесты, Governance Engine, Context Inspector и UX.",
     "summary_en": "In release v0.14.0 we focused on key engineering domains: Security Hardening & Audit, Performance, Modular Architecture & Tests, Governance Engine, Context Inspector & UX.",
     "highlights": [
       "**Устранение DOM-XSS в `pywebview` UI:** все инлайн-обработчики `onclick=\"...\"` со строковой интерполяцией в `app.js` переведены на `data-*` атрибуты и делегированный `addEventListener('click', ...)`; устранено двойное экранирование в `kickoff`-карточках; добавлены JS-тесты через `node`.",
@@ -50,7 +50,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.13.0, Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector. Дата выхода: 2026-10-21. **Разделение монолитного шаблона на 3 чистых модуля**. **Мультипровайдерная таблица цен `MODEL_PRICING_PER_1M`**. **Защита от сбоев кодировки `cp1251` (Charmap Error Prevention)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.13.0, Modular UI, Multi-Provider Pricing, Windows UTF-8 Sandbox & Ergonomic Intervention Inspector. Released on: 2026-10-21. **Decoupled monolithic template into 3 clean modules**. **Multi-provider pricing table `MODEL_PRICING_PER_1M`**. **`cp1251` encoding crash prevention (Charmap Error Prevention)**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.13.0 мы сфокусировались на ключевых направлениях: 🧩 Модульная архитектура UI, 💰 Универсальный биллинг моделей & Защита бюджета, 🪟 Нативный UTF-8 Sandbox для Windows, 🛠️ Эргономичная панель действий и ручной ресайзер.",
+    "summary": "В обновлении v0.13.0 мы сфокусировались на ключевых направлениях: Модульная архитектура UI, Универсальный биллинг моделей & Защита бюджета, Нативный UTF-8 Sandbox для Windows, Эргономичная панель действий и ручной ресайзер.",
     "summary_en": "In release v0.13.0 we focused on key engineering domains: Modular UI Architecture, Multi-Provider Model Pricing & Budget Guard, Native UTF-8 Windows Sandbox, Ergonomic Action Panel & Resizable Terminal.",
     "highlights": [
       "**Разделение монолитного шаблона на 3 чистых модуля**:",
@@ -85,17 +85,17 @@
     "duration": "01:20",
     "voice_script": "Версия 0.12.0, Voice Announcer 2.0, Interactive Push-to-Talk & Windows Runner. Дата выхода: 2026-10-13. **Интерактивный диалог в чате студии**. **Контекстная осведомлённость Lead Architect**. **Полноценный интерактивный запуск консольных проектов**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.12.0, Voice Announcer 2.0, Interactive Push-to-Talk & Windows Runner. Released on: 2026-10-13. **Interactive voice dialogue in Studio chat**. **Lead Architect dynamic context awareness**. **Full interactive console project execution**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.12.0 мы сфокусировались на ключевых направлениях: 🎙️ Двусторонняя голосовая связь (Voice 2.0 & Push-to-Talk), 🧠 Динамическая инспекция студии в чате с тимлидом, 🚀 Запуск проектов на Windows в отдельном окне.",
+    "summary": "В обновлении v0.12.0 мы сфокусировались на ключевых направлениях: Двусторонняя голосовая связь (Voice 2.0 & Push-to-Talk), Динамическая инспекция студии в чате с тимлидом, Запуск проектов на Windows в отдельном окне.",
     "summary_en": "In release v0.12.0 we focused on key engineering domains: Two-Way Voice Dialogue (Voice 2.0 & Push-to-Talk), Dynamic Studio Inspection in Tech Lead Chat, Windows Console Runner in Separate Window.",
     "highlights": [
       "**Интерактивный диалог в чате студии**:",
-      "Добавлена кнопка Push-to-Talk (`🎙️ Голос` ➔ `🔴 Слушаю... (Стоп)` ➔ `⏳ Думаю...`) для живого общения с Lead Architect.",
+      "Добавлена кнопка Push-to-Talk (` Голос` → ` Слушаю... (Стоп)` → `⏳ Думаю...`) для живого общения с Lead Architect.",
       "**Контекстная осведомлённость Lead Architect**:",
       "Тимлид в чате получает динамический снимок реального состояния студии под капотом: текущие запущенные задачи, стек технологий, список файлов проекта, статус последнего прогона тестов и ошибки."
     ],
     "highlights_en": [
       "**Interactive voice dialogue in Studio chat**:",
-      "Added Push-to-Talk button (`🎙️ Mic` ➔ `🔴 Listening...` ➔ `⏳ Thinking...`) for voice dialogue with Lead Architect.",
+      "Added Push-to-Talk button (` Mic` → ` Listening...` → `⏳ Thinking...`) for voice dialogue with Lead Architect.",
       "**Lead Architect dynamic context awareness**:",
       "Tech Lead in chat receives real-time snapshots: running tasks, tech stack, workspace files, test results, and tracebacks."
     ],
@@ -120,7 +120,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.11.0, NVIDIA Nemotron Matrix, Unified Conductor & Modular Studio Architecture. Дата выхода: 2026-09-30. **Матрица NVIDIA Nemotron Matrix (`nvidia-nemotron`)**. **Полная унификация кодогенерации**. **Разделение монолитного `gui.py`**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.11.0, NVIDIA Nemotron Matrix, Unified Conductor & Modular Studio Architecture. Released on: 2026-09-30. **NVIDIA Nemotron Matrix preset (`nvidia-nemotron`)**. **Unified code generation architecture**. **Monolithic `gui.py` architectural decomposition**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.11.0 мы сфокусировались на ключевых направлениях: 🟢 Интеграция моделей NVIDIA & Новые Пресеты, ⚡ Единый Conductor через Оркестратор Студии, 🧩 Модульная архитектура GUI, 📦 Единая спецификация пакета и CLI Entry Point.",
+    "summary": "В обновлении v0.11.0 мы сфокусировались на ключевых направлениях: Интеграция моделей NVIDIA & Новые Пресеты, Единый Conductor через Оркестратор Студии, Модульная архитектура GUI, Единая спецификация пакета и CLI Entry Point.",
     "summary_en": "In release v0.11.0 we focused on key engineering domains: NVIDIA Models Integration & Studio Presets, Unified Conductor via Studio Orchestrator, Modular Desktop GUI Architecture, Single Package Spec & CLI Entry Point.",
     "highlights": [
       "**Матрица NVIDIA Nemotron Matrix (`nvidia-nemotron`)**:",
@@ -155,7 +155,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.10.0, Gemini Conductor & Free Cloud Studio Edition. Дата выхода: 2026-09-25. **Концепция гибридного ИИ с абсолютной приватностью исходного кода**. **Прямой нативный провайдер `google` без сторонних наценок**. **Предопределённые командные матрицы ролей**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.10.0, Gemini Conductor & Free Cloud Studio Edition. Released on: 2026-09-25. **Hybrid AI architecture with absolute source code privacy**. **Direct native `google` provider with zero third-party markups**. **Predefined team role matrices**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.10.0 мы сфокусировались на ключевых направлениях: ⚡ Автономный гибридный терминал Conductor, ✨ Официальная интеграция прямого Google Gemini API (100% Free Tier), 🎛️ Мульти-агентные пресеты в 1 клик, 📊 Мульти-ролевой учёт расходов и реального баланса.",
+    "summary": "В обновлении v0.10.0 мы сфокусировались на ключевых направлениях: Автономный гибридный терминал Conductor, Официальная интеграция прямого Google Gemini API (100% Free Tier), Мульти-агентные пресеты в 1 клик, Мульти-ролевой учёт расходов и реального баланса.",
     "summary_en": "In release v0.10.0 we focused on key engineering domains: Autonomous Hybrid Conductor CLI, Direct Google Gemini API Integration (Free Tier), 1-Click Multi-Agent Presets, Multi-Role Expense & Credit Tracking.",
     "highlights": [
       "**Концепция гибридного ИИ с абсолютной приватностью исходного кода**:",
@@ -189,7 +189,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.9.0, Autonomous Design & Anti-Slop Studio Edition. Дата выхода: 2026-09-19. **Роль ведущего дизайнера интерфейсов на Google Gemini 3.5 Flash Lite**. **Атомарная сцепка HTML и CSS (Atomic Coupling)**. **Макеты команды Bento и Pipeline (`template.html`)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.9.0, Autonomous Design & Anti-Slop Studio Edition. Released on: 2026-09-19. **Lead UI/UX Designer role powered by Google Gemini 3.5 Flash Lite**. **Atomic HTML & CSS coupling**. **Bento & Pipeline team layout views**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.9.0 мы сфокусировались на ключевых направлениях: 🎨 Специализированный ИИ-агент UI/UX Designer, 🛡️ Железобетонная надежность веб-пайплайна (Engine Hardening), 🖥️ Улучшения графического интерфейса (Desktop Studio GUI), 🧪 Тестовая база.",
+    "summary": "В обновлении v0.9.0 мы сфокусировались на ключевых направлениях: Специализированный ИИ-агент UI/UX Designer, Железобетонная надежность веб-пайплайна (Engine Hardening), Улучшения графического интерфейса (Desktop Studio GUI), Тестовая база.",
     "summary_en": "In release v0.9.0 we focused on key engineering domains: Dedicated UI/UX Designer Agent (Anti-Slop Protocol), Web Pipeline Engine Hardening, Desktop GUI Improvements & Bento Layout, System Test Suite.",
     "highlights": [
       "**Роль ведущего дизайнера интерфейсов на Google Gemini 3.5 Flash Lite**:",
@@ -223,16 +223,16 @@
     "duration": "01:20",
     "voice_script": "Версия 0.8.0, One-Click Run & Venv Sandbox Edition. Дата выхода: 2026-09-16. **Динамическая кнопка управления проектом**. **139/139 зелёных системных тестов** (100% Green).. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.8.0, One-Click Run & Venv Sandbox Edition. Released on: 2026-09-16. **Dynamic project launcher button**. **139/139 green system tests (100% Green)**.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.8.0 мы сфокусировались на ключевых направлениях: ▶️ Запуск и предпросмотр проектов в один клик, 🧪 Тестовая база.",
+    "summary": "В обновлении v0.8.0 мы сфокусировались на ключевых направлениях: ▶ Запуск и предпросмотр проектов в один клик, Тестовая база.",
     "summary_en": "In release v0.8.0 we focused on key engineering domains: 1-Click Project Launcher & Web Preview, System Test Suite.",
     "highlights": [
       "**Динамическая кнопка управления проектом**:",
-      "Кнопка `▶️ Run Project` / `⏹️ Stop` / `🌐 Preview Web` прямо в шапке Студии.",
+      "Кнопка `▶ Run Project` / `⏹ Stop` / ` Preview Web` прямо в шапке Студии.",
       "**139/139 зелёных системных тестов** (100% Green)."
     ],
     "highlights_en": [
       "**Dynamic project launcher button**:",
-      "Button `▶️ Run Project` / `⏹️ Stop` / `🌐 Preview Web` directly in Studio titlebar.",
+      "Button `▶ Run Project` / `⏹ Stop` / ` Preview Web` directly in Studio titlebar.",
       "**139/139 green system tests (100% Green)**."
     ],
     "tags": [
@@ -257,7 +257,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.7.0, Workspace Hub & Project Gallery Edition. Дата выхода: 2026-09-12. **Каталог проектов в GUI (`gui.py`, `template.html`)**. **Официальная витрина в `README.md`**. **Dependency Injection для Кодера (`coder.py`)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.7.0, Workspace Hub & Project Gallery Edition. Released on: 2026-09-12. **Projects catalog in GUI (`gui.py`, `template.html`)**. **Official showcase in `README.md`**. Dependency Injection for Coder (`coder.py`) to prevent method signature desync.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.7.0 мы сфокусировались на ключевых направлениях: 📁 Центр управления проектами (Projects & Workspaces Hub), 🎮 Витрина боевых проектов в документации (Battle-Tested Showcase), 🛠️ Улучшения стабильности ядра (Core Engine), 🧪 Тестовая база.",
+    "summary": "В обновлении v0.7.0 мы сфокусировались на ключевых направлениях: Центр управления проектами (Projects & Workspaces Hub), Витрина боевых проектов в документации (Battle-Tested Showcase), Улучшения стабильности ядра (Core Engine), Тестовая база.",
     "summary_en": "In release v0.7.0 we focused on key engineering domains: Workspace & Projects Hub, Battle-Tested Projects Showcase, Core Engine Stability Improvements.",
     "highlights": [
       "**Каталог проектов в GUI (`gui.py`, `template.html`)**:",
@@ -291,7 +291,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.6.0, Multi-Stack JavaScript & Live Orchestration Edition. Дата выхода: 2026-09-12. **Конфигурация и автоопределение стека (`config.py`, `cli.py`)**. **Плавающие уведомления (Floating Toast Notifications, `template.html`)**. **134/134 зеленых системных тестов** (песочница Node, контракты стека, DoD launch gate, каталог проектов).. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.6.0, Multi-Stack JavaScript & Live Orchestration Edition. Released on: 2026-09-12. **Stack configuration & auto-detection (`config.py`, `cli.py`)**. **Floating Toast Notifications (`template.html`)**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.6.0 мы сфокусировались на ключевых направлениях: 🌐 Поддержка стека JavaScript и Node.js (A1–A4), 🖥️ Интерфейс и оркестрация (GUI & Desktop Studio), 🧪 Тестовая база.",
+    "summary": "В обновлении v0.6.0 мы сфокусировались на ключевых направлениях: Поддержка стека JavaScript и Node.js (A1–A4), Интерфейс и оркестрация (GUI & Desktop Studio), Тестовая база.",
     "summary_en": "In release v0.6.0 we focused on key engineering domains: JavaScript & Node.js Multi-Stack Support, GUI & Desktop Orchestration.",
     "highlights": [
       "**Конфигурация и автоопределение стека (`config.py`, `cli.py`)**:",
@@ -326,11 +326,11 @@
     "duration": "01:20",
     "voice_script": "Версия 0.5.0, Retro Pixel-Art Edition. Дата выхода: 2026-09-11. **Векторные SVG-персонажи (`template.html`)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.5.0, Retro Pixel-Art Edition. Released on: 2026-09-11. **Vector SVG pixel characters (`template.html`)**. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.5.0 мы сфокусировались на ключевых направлениях: 👾 8-битная анимация агентов (Pixel-Art Sprites Engine).",
+    "summary": "В обновлении v0.5.0 мы сфокусировались на ключевых направлениях: 8-битная анимация агентов (Pixel-Art Sprites Engine).",
     "summary_en": "In release v0.5.0 we focused on key engineering domains: 8-Bit Pixel-Art Sprites Engine.",
     "highlights": [
       "**Векторные SVG-персонажи (`template.html`)**:",
-      "Полная замена стандартных статичных эмодзи (`📐`, `💻`, `🧪`, `🔍`) в карточках автономной команды на аутентичные 8-битные векторные спрайты, спроектированные на модульной сетке 16×16 px."
+      "Полная замена стандартных статичных эмодзи (``, ``, ``, ``) в карточках автономной команды на аутентичные 8-битные векторные спрайты, спроектированные на модульной сетке 16×16 px."
     ],
     "highlights_en": [
       "**Vector SVG pixel characters (`template.html`)**:",
@@ -355,7 +355,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.4.1, Quality & Reliability Hardening Edition. Дата выхода: 2026-09-10. **Preserved Test Diagnosis (`tester.py`)**. **Configurable LLM Timeout (`config.py`, `llm.py`)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.4.1, Quality & Reliability Hardening Edition. Released on: 2026-09-10. Preserved Test Diagnosis (`tester.py`) with up to 1,200 chars traceback.. Configurable LLM Timeout (`config.py`, `llm.py`).. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.4.1 мы сфокусировались на ключевых направлениях: 🔒 Безопасность и отказоустойчивость (Security & Resilience), ⚡ Архитектурные исправления (Audit Q1-Q10).",
+    "summary": "В обновлении v0.4.1 мы сфокусировались на ключевых направлениях: Безопасность и отказоустойчивость (Security & Resilience), Архитектурные исправления (Audit Q1-Q10).",
     "summary_en": "In release v0.4.1 we focused on key engineering domains: Security & Fault Resilience Hardening, Architectural Fixes & Resilience.",
     "highlights": [
       "**Preserved Test Diagnosis (`tester.py`)**:",
@@ -389,7 +389,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.4.0, Stream Resilience & Fault Tolerance Edition. Дата выхода: 2026-09-08. **Stream Error Guard (`llm.py`)**. **Dynamic Hot-Reloading (`orchestrator.py`)**. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.4.0, Stream Resilience & Fault Tolerance Edition. Released on: 2026-09-08. Stream Error Guard (`llm.py`) with automatic retry on streaming dropouts.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.4.0 мы сфокусировались на ключевых направлениях: 🛡️ Отказоустойчивость и стабильность провайдеров (Reliability & Stream Guard), ⚡ Динамическая конфигурация и модели.",
+    "summary": "В обновлении v0.4.0 мы сфокусировались на ключевых направлениях: Отказоустойчивость и стабильность провайдеров (Reliability & Stream Guard), Динамическая конфигурация и модели.",
     "summary_en": "In release v0.4.0 we focused on key engineering domains: Stream Resilience & Provider Fault Tolerance.",
     "highlights": [
       "**Stream Error Guard (`llm.py`)**:",
@@ -422,7 +422,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.3.0, Executable Autonomy & Cyber Studio Edition. Дата выхода: 2026-09-05. **Executable Product Contract**: Внедрен универсальный контракт запускаемого продукта во все 4 роли агентов. **Живая анимация активных агентов**. Официальный разработчик и правообладатель: **Vladimir Rybalsky**.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.3.0, Executable Autonomy & Cyber Studio Edition. Released on: 2026-09-05. Executable Product Contract across all agent roles (Planner, Coder, Tester, Reviewer).. Live glowing neon aura and scanbeam animation for working agent cards.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.3.0 мы сфокусировались на ключевых направлениях: 🧠 Ядро мультиагентной системы (Multi-Agent Core), 🖥️ Интерфейс AI-Team Studio (UI & Desktop), 👤 Авторство & Брендинг.",
+    "summary": "В обновлении v0.3.0 мы сфокусировались на ключевых направлениях: Ядро мультиагентной системы (Multi-Agent Core), Интерфейс AI-Team Studio (UI & Desktop), Авторство & Брендинг.",
     "summary_en": "In release v0.3.0 we focused on key engineering domains: Multi-Agent Core & Executable Product Contract, AI-Team Studio Cyber UI & Animations.",
     "highlights": [
       "**Executable Product Contract**: Внедрен универсальный контракт запускаемого продукта во все 4 роли агентов:",
@@ -456,7 +456,7 @@
     "duration": "01:20",
     "voice_script": "Версия 0.2.0, Desktop Studio Edition. Дата выхода: 2026-09-04. Полноценное десктопное приложение на базе движка Edge WebView2 (`pywebview`).. Вкладка **Tech Lead Chat** для свободного обсуждения архитектуры проекта с ведущим архитектором.. Отображение текущей скорости генерации (t/s).. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
     "voice_script_en": "Release v0.2.0, Desktop Studio Edition. Released on: 2026-09-04. Desktop application powered by Edge WebView2 (`pywebview`).. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.2.0 мы сфокусировались на ключевых направлениях: 🖥️ Настольный интерфейс, 💬 Интерактивный диалог, 📊 Телеметрия и мониторинг, ⏸️ Управление процессом.",
+    "summary": "В обновлении v0.2.0 мы сфокусировались на ключевых направлениях: Настольный интерфейс, Интерактивный диалог, Телеметрия и мониторинг, ⏸ Управление процессом.",
     "summary_en": "In release v0.2.0 we focused on key engineering domains: Desktop Studio Edge WebView2 Interface.",
     "highlights": [
       "Полноценное десктопное приложение на базе движка Edge WebView2 (`pywebview`).",
@@ -485,16 +485,16 @@
     "audio_url": null,
     "audio_url_en": null,
     "duration": "01:20",
-    "voice_script": "Версия 0.1.0, Genesis Multi-Agent Loop. Дата выхода: 2026-08-28. Базовый цикл автономной разработки: Planner ➔ Coder ➔ Tester ➔ Reviewer.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
-    "voice_script_en": "Release v0.1.0, Genesis Multi-Agent Loop. Released on: 2026-08-28. Core autonomous development loop: Planner ➔ Coder ➔ Tester ➔ Reviewer.. Explore the full release notes below. Happy engineering!",
-    "summary": "В обновлении v0.1.0 мы сфокусировались на ключевых направлениях: 🏗️ Архитектура ядра.",
+    "voice_script": "Версия 0.1.0, Genesis Multi-Agent Loop. Дата выхода: 2026-08-28. Базовый цикл автономной разработки: Planner → Coder → Tester → Reviewer.. Подробности читайте в чейнджлоге ниже. Приятной разработки!",
+    "voice_script_en": "Release v0.1.0, Genesis Multi-Agent Loop. Released on: 2026-08-28. Core autonomous development loop: Planner → Coder → Tester → Reviewer.. Explore the full release notes below. Happy engineering!",
+    "summary": "В обновлении v0.1.0 мы сфокусировались на ключевых направлениях: Архитектура ядра.",
     "summary_en": "In release v0.1.0 we focused on key engineering domains: Core Multi-Agent Loop (Planner, Coder, Tester, Reviewer).",
     "highlights": [
-      "Базовый цикл автономной разработки: Planner ➔ Coder ➔ Tester ➔ Reviewer.",
+      "Базовый цикл автономной разработки: Planner → Coder → Tester → Reviewer.",
       "Разделение задач на направленный ациклический граф (DAG) с контролем зависимостей."
     ],
     "highlights_en": [
-      "Core autonomous development loop: Planner ➔ Coder ➔ Tester ➔ Reviewer.",
+      "Core autonomous development loop: Planner → Coder → Tester → Reviewer.",
       "Task decomposition into a Directed Acyclic Graph (DAG) with dependency tracking."
     ],
     "tags": [
