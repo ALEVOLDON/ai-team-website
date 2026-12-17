@@ -18,7 +18,7 @@
       "JavaScript (Node.js)",
       "Static Web (HTML/CSS/JS)"
     ],
-    "last_synced": "2026-12-17 23:08"
+    "last_synced": "2026-12-17 23:14"
   },
   "devlog": [
     {
@@ -1727,5 +1727,83 @@
       "is_latest": false
     }
   ],
-  "showcase": []
+  "showcase": [
+    {
+      "id": 1,
+      "name": "Password & Hash Guard",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Complexity validator, bcrypt & argon2 hashing, CLI generator",
+      "overview_en": "Complexity validator, bcrypt & argon2 hashing, CLI generator",
+      "verification": "100% `pytest` passed",
+      "cost": "18k tok · ~$0.005",
+      "command": "python main.py --generate"
+    },
+    {
+      "id": 2,
+      "name": "Tic-Tac-Toe Minimax AI",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Terminal game with optimal unbeatable Minimax opponent",
+      "overview_en": "Terminal game with optimal unbeatable Minimax opponent",
+      "verification": "100% `pytest` passed",
+      "cost": "21k tok · ~$0.006",
+      "command": "python main.py"
+    },
+    {
+      "id": 3,
+      "name": "Battle City (8-bit Arcade)",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Retro arcade: player tank, enemy AI, destructible map tiles",
+      "overview_en": "Retro arcade: player tank, enemy AI, destructible map tiles",
+      "verification": "100% `pytest` + Smoke",
+      "cost": "40k tok · ~$0.010",
+      "command": "python main.py"
+    },
+    {
+      "id": 4,
+      "name": "FinCalc CLI Suite",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Financial calculator: compound interest & loan amortization schedules",
+      "overview_en": "Financial calculator: compound interest & loan amortization schedules",
+      "verification": "100% `pytest` passed",
+      "cost": "86k tok · ~$0.015",
+      "command": "python main.py --help"
+    },
+    {
+      "id": 5,
+      "name": "Number Guessing Arena",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Interactive CLI game with dynamic hints & persistent leaderboards",
+      "overview_en": "Interactive CLI game with dynamic hints & persistent leaderboards",
+      "verification": "100% `pytest` passed",
+      "cost": "19k tok · ~$0.004",
+      "command": "python main.py"
+    },
+    {
+      "id": 6,
+      "name": "Rogue-lite Dungeon Crawler",
+      "stack": "Python",
+      "stack_type": "python",
+      "overview": "Procedural turn-based RPG with combat & character progression",
+      "overview_en": "Procedural turn-based RPG with combat & character progression",
+      "verification": "100% `pytest` passed",
+      "cost": "144k tok · ~$0.024",
+      "command": "python main.py"
+    },
+    {
+      "id": 7,
+      "name": "Habit & Task Tracker",
+      "stack": "Node.js",
+      "stack_type": "javascript",
+      "overview": "Zero-dependency CLI habit & task tracker with atomic JSON store",
+      "overview_en": "Zero-dependency CLI habit & task tracker with atomic JSON store",
+      "verification": "22/22 `node:test` passed",
+      "cost": "43k tok · $0.008",
+      "command": "node index.js --help"
+    }
+  ]
 }
