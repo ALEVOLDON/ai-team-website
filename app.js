@@ -937,18 +937,59 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
 
 
   /* ========================================================================
-     Video Presentation Subtitle & Playback Controls
+     Video Presentation Subtitle & Playback Controls (Below-Video Tray)
      ======================================================================== */
-  window.setVideoSubtitles = function (lang) {
+  let activeSubLang = "ru";
+
+  function renderActiveSubtitleCue() {
     const video = document.getElementById("studio-presentation-video");
-    document.querySelectorAll(".real-preview-tab[data-sub]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.sub === lang);
-    });
+    const bar = document.getElementById("video-subtitle-bar");
+    const tag = document.getElementById("video-subtitle-lang-tag");
+    const textEl = document.getElementById("video-subtitle-text");
+    if (!bar || !textEl) return;
+
+    if (activeSubLang === "off") {
+      bar.classList.add("is-hidden");
+      return;
+    }
+    bar.classList.remove("is-hidden");
+    if (tag) tag.textContent = activeSubLang.toUpperCase();
+
     if (!video || !video.textTracks) return;
+    let activeText = "";
     for (let i = 0; i < video.textTracks.length; i++) {
       const track = video.textTracks[i];
-      track.mode = (lang !== "off" && track.language === lang) ? "showing" : "hidden";
+      if (track.language === activeSubLang && track.activeCues && track.activeCues.length > 0) {
+        activeText = Array.from(track.activeCues).map((c) => c.text).join(" ");
+        break;
+      }
     }
+
+    if (activeText) {
+      textEl.textContent = activeText.replace(/\n/g, " ");
+      textEl.classList.remove("is-idle");
+    } else if (video.paused && video.currentTime < 0.2) {
+      textEl.textContent = activeSubLang === "en"
+        ? "Press play — synchronized English subtitles will appear cleanly below the video."
+        : "Нажмите воспроизведение — здесь будут отображаться синхронные русские субтитры, не перекрывая интерфейс студии.";
+      textEl.classList.add("is-idle");
+    }
+  }
+
+  window.setVideoSubtitles = function (lang) {
+    activeSubLang = lang || "ru";
+    const video = document.getElementById("studio-presentation-video");
+    document.querySelectorAll(".real-preview-tab[data-sub]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sub === activeSubLang);
+    });
+    if (video && video.textTracks) {
+      for (let i = 0; i < video.textTracks.length; i++) {
+        const track = video.textTracks[i];
+        // Keep native overlay hidden so cues never obscure the Studio UI; 'hidden' still loads & fires cuechange!
+        track.mode = (activeSubLang !== "off" && track.language === activeSubLang) ? "hidden" : "disabled";
+      }
+    }
+    renderActiveSubtitleCue();
   };
 
   window.runDemoSimulation = function () {
@@ -963,9 +1004,18 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
 
   window.addEventListener("DOMContentLoaded", () => {
     const video = document.getElementById("studio-presentation-video");
-    if (video) {
-      video.addEventListener("loadedmetadata", () => window.setVideoSubtitles("ru"), { once: true });
-    }
+    if (!video) return;
+    const bindTracks = () => {
+      if (video.textTracks) {
+        for (let i = 0; i < video.textTracks.length; i++) {
+          video.textTracks[i].addEventListener("cuechange", renderActiveSubtitleCue);
+        }
+      }
+      window.setVideoSubtitles("ru");
+    };
+    video.addEventListener("loadedmetadata", bindTracks, { once: true });
+    video.addEventListener("timeupdate", renderActiveSubtitleCue);
+    bindTracks();
   });
 
 })();

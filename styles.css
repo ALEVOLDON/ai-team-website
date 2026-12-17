@@ -2374,3 +2374,60 @@ pre::-webkit-scrollbar-thumb:hover {
   line-height: 1.45;
   text-shadow: none;
 }
+
+
+/* Dedicated Below-Video Subtitle Tray (Zero Overlap with Studio UI) */
+.video-subtitle-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.1rem;
+  padding: 0.85rem 1.25rem;
+  background: #0d0d11;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.video-subtitle-bar.is-hidden {
+  display: none;
+}
+
+.video-subtitle-lang-tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #09090b;
+  background: #fafafa;
+  padding: 0.18rem 0.48rem;
+  border-radius: 4px;
+}
+
+.video-subtitle-text {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f4f4f5;
+  white-space: pre-line;
+}
+
+.video-subtitle-text.is-idle {
+  color: #71717a;
+  font-weight: 400;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .video-subtitle-bar {
+    padding: 0.7rem 0.85rem;
+    min-height: 4.6rem;
+    align-items: flex-start;
+  }
+  .video-subtitle-text {
+    font-size: 0.85rem;
+  }
+}
