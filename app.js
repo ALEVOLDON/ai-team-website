@@ -362,10 +362,13 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
   }
 
   function escapeHtml(str) {
-    return String(str || "")
+    if (str === null || str === undefined) return "";
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
   }
 
   function formatMarkdownInline(text) {
@@ -389,7 +392,13 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
     const container = document.getElementById("devlog-container");
     if (!container) return;
 
-    const savedCustomPosts = JSON.parse(localStorage.getItem("ai_team_custom_devlog") || "[]");
+    let savedCustomPosts = [];
+    try {
+      const rawCustom = JSON.parse(localStorage.getItem("ai_team_custom_devlog") || "[]");
+      if (Array.isArray(rawCustom)) savedCustomPosts = rawCustom;
+    } catch (_) {
+      savedCustomPosts = [];
+    }
     const posts = [...savedCustomPosts, ...(DATA.devlog || [])];
 
     if (!posts.length) {
@@ -430,7 +439,10 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
         <h3 class="featured-title">${escapeHtml(featTitle)}</h3>
         <div class="voice-player" id="${featPlayerId}">
           <button class="play-btn" title="Listen"
-            onclick="toggleVoicePlayer('${featPlayerId}', '${featAudio ? safeEncodeUri(featAudio) : ""}', '${safeEncodeUri(featScript)}')">
+            data-action="toggle-voice"
+            data-player-id="${escapeHtml(featPlayerId)}"
+            data-audio="${escapeHtml(featAudio ? safeEncodeUri(featAudio) : "")}"
+            data-script="${escapeHtml(safeEncodeUri(featScript))}">
             <span class="play-icon" id="icon-${featPlayerId}">▶</span>
           </button>
           <div class="voice-waveform">
@@ -476,7 +488,10 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
 
           <div class="voice-player" id="${playerId}">
             <button class="play-btn" title="Listen"
-              onclick="toggleVoicePlayer('${playerId}', '${postAudio ? safeEncodeUri(postAudio) : ""}', '${safeEncodeUri(script)}')">
+              data-action="toggle-voice"
+              data-player-id="${escapeHtml(playerId)}"
+              data-audio="${escapeHtml(postAudio ? safeEncodeUri(postAudio) : "")}"
+              data-script="${escapeHtml(safeEncodeUri(script))}">
               <span class="play-icon" id="icon-${playerId}">▶</span>
             </button>
             <div class="voice-waveform">
@@ -634,7 +649,7 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
         const isCollapsed = idx > 2 && !query;
         const voiceText = currentLang === "en" && rel.voice_summary_en ? rel.voice_summary_en : (rel.voice_summary || rel.subtitle);
         const encodedVoice = safeEncodeUri(voiceText);
-        const playerId = `rel-voice-${rel.version.replace(/\./g, "_")}`;
+        const playerId = `rel-voice-${String(rel.version || "").replace(/[^A-Za-z0-9_-]/g, "_")}`;
 
         const tagsHtml = (rel.tags || [])
           .map((t) => `<span class="devlog-badge" style="font-size:0.7rem; padding:0.15rem 0.55rem;">${escapeHtml(t)}</span>`)
@@ -670,8 +685,11 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
             </div>
             <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;" onclick="event.stopPropagation()">
               ${tagsHtml}
-              <button class="btn btn-secondary btn-sm" id="${playerId}"
-                onclick="toggleVoicePlayer('${playerId}', '${relAudio ? safeEncodeUri(relAudio) : ""}', '${encodedVoice}')">
+              <button class="btn btn-secondary btn-sm" id="${escapeHtml(playerId)}"
+                data-action="toggle-voice"
+                data-player-id="${escapeHtml(playerId)}"
+                data-audio="${escapeHtml(relAudio ? safeEncodeUri(relAudio) : "")}"
+                data-script="${escapeHtml(encodedVoice)}">
                 <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> ${currentLang === "ru" ? "Слушать" : "Listen"}
               </button>
               <button class="btn btn-secondary btn-sm" onclick="toggleReleaseCard(${idx})">▼</button>
@@ -1127,6 +1145,18 @@ function safeEncodeUri(str) { return encodeURIComponent(str || '').replace(/'/g,
     const modal = document.getElementById("lightbox-modal");
     if (modal) modal.classList.remove("open");
   };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-action="toggle-voice"]') : null;
+    if (btn) {
+      e.stopPropagation();
+      window.toggleVoicePlayer(
+        btn.dataset.playerId || "",
+        btn.dataset.audio || "",
+        btn.dataset.script || ""
+      );
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
