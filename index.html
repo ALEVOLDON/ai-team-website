@@ -65,9 +65,6 @@
           <button class="lang-btn active" data-lang="ru">RU</button>
         </div>
 
-        <button class="btn btn-secondary btn-sm" onclick="openRecorderModal()" data-i18n="nav_add_review" style="display: none;">
-          Записать обзор
-        </button>
         <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="nav_get_pro">
           Studio Pro
         </a>
@@ -86,11 +83,6 @@
       <a href="#changelog"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg><span data-i18n="nav_changelog">История версий</span></a>
       <a href="#showcase"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span data-i18n="nav_showcase">Проекты</span></a>
       <a href="#pricing"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span data-i18n="nav_pricing">Тарифы</span></a>
-      <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-        <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="openRecorderModal()" data-i18n="nav_add_review">
-          Записать обзор
-        </button>
-      </div>
     </div>
   </header>
 
@@ -248,9 +240,6 @@
           <h2><svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span data-i18n="devlog_heading">Дневник разработки (Голосовые и текстовые обзоры)</span></h2>
           <p data-i18n="devlog_sub">Свежие сводки о том, как обстоят дела в студии: слушайте в формате аудио-дайджеста или читайте текстовый разбор</p>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="openRecorderModal()" data-i18n="devlog_btn_new">
-          Записать обзор
-        </button>
       </div>
 
       <div id="devlog-container">
@@ -384,53 +373,7 @@
     </section>
   </main>
 
-  <!-- Модальное окно для записи обзора -->
-  <div class="modal-backdrop" id="recorder-modal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3 data-i18n="modal_title">Студия записи обзора</h3>
-        <button class="btn btn-secondary btn-sm" onclick="closeRecorderModal()">✕</button>
-      </div>
-      <p style="color:var(--text-secondary); font-size:0.84rem; margin-bottom:0.9rem;" data-i18n="modal_desc">
-        Запишите голосовой комментарий с микрофона или напишите текстовый апдейт.
-      </p>
-
-      <div class="form-group">
-        <label data-i18n="modal_lbl_title">Заголовок обзора</label>
-        <input type="text" id="post-title" class="form-control" placeholder="Update title..." />
-      </div>
-
-      <div class="form-group">
-        <label data-i18n="modal_lbl_summary">Текстовая сводка (или тезисы для озвучки)</label>
-        <textarea id="post-summary" class="form-control" rows="3" placeholder="Summary..."></textarea>
-      </div>
-
-      <div class="recorder-box">
-        <div id="rec-status" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--cyan); margin-bottom:0.6rem;" data-i18n="modal_rec_ready">
-          Готов к записи с микрофона
-        </div>
-        <div style="display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" id="btn-start-rec" onclick="startBrowserRecording()" data-i18n="modal_btn_start">
-            Начать запись голоса
-          </button>
-          <button class="btn btn-secondary btn-sm" id="btn-stop-rec" onclick="stopBrowserRecording()" style="display:none;" data-i18n="modal_btn_stop">
-            Остановить запись
-          </button>
-          <a id="download-audio-link" class="btn btn-secondary btn-sm" style="display:none;" data-i18n="modal_btn_dl">
-            Скачать аудиофайл
-          </a>
-        </div>
-        <audio id="recorded-audio-preview" controls style="margin-top:0.75rem; width:100%; display:none;"></audio>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
-        <button class="btn btn-secondary btn-sm" onclick="closeRecorderModal()" data-i18n="modal_btn_cancel">Отмена</button>
-        <button class="btn btn-primary btn-sm" onclick="publishLocalPost()" data-i18n="modal_btn_publish">Добавить обзор</button>
-      </div>
-    </div>
-  </div>
-
-    <!-- Модальное окно запроса лицензии (вместо alert) -->
+  <!-- Модальное окно запроса лицензии (вместо alert) -->
   <div class="modal-backdrop" id="purchase-modal" onclick="if(event.target===this) closePurchaseModal()">
     <div class="modal-box purchase-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -583,7 +526,7 @@
   </footer>
 
   <script src="data/site_data.js?v=20261218_audit"></script>
-  <script src="app.js?v=20261218_audit"></script>
+  <script src="app.js?v=20261218_audit2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="motion.js?v=20261217_gsap5"></script>
